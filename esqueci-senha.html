@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recuperar senha · Veltria</title>
+  <link rel="icon" type="image/svg+xml" href="brand/icon-veltria.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/login.css">
+  <script src="js/tema.js"></script>
+</head>
+<body>
+
+  <button type="button" class="tema-btn tema-btn--fixo js-tema" aria-pressed="false">Modo escuro</button>
+
+  <main class="auth">
+    <section class="auth__panel" aria-labelledby="rec-title">
+      <div class="auth__box">
+        <a href="index.html" class="auth__logo-mobile" aria-label="Veltria">
+          <img src="brand/logo-veltria.svg" alt="Veltria" class="brand-logo--light">
+          <img src="brand/logo-veltria-dark.svg" alt="Veltria" class="brand-logo--dark">
+        </a>
+
+        <div class="auth-step" id="etapa-email">
+          <h1 id="rec-title" class="auth__title">Esqueci minha senha</h1>
+          <p class="auth__subtitle">Informe o e-mail da sua conta para receber as instruções de redefinição.</p>
+
+          <form id="form-email" novalidate>
+            <div class="field">
+              <label for="rec-email" class="field__label">E-mail cadastrado</label>
+              <input type="email" id="rec-email" class="field__input" placeholder="voce@exemplo.com" autocomplete="email" required>
+              <p class="field__erro" id="erro-rec-email" role="alert" hidden></p>
+            </div>
+
+            <button type="submit" class="btn">Enviar link de recuperação</button>
+          </form>
+
+          <div class="links">
+            <a href="index.html" class="links__item">Voltar ao login</a>
+          </div>
+        </div>
+
+        <div class="auth-step" id="etapa-confirmacao" hidden>
+          <h1 class="auth__title">Verifique seu e-mail</h1>
+          <div class="auth-status-box" role="status">
+            Se existir uma conta com esse e-mail, enviaremos o link de recuperação nos próximos minutos.
+          </div>
+          <div class="auth-actions-stack">
+            <button type="button" class="btn-primary" id="btn-simular-link">Abrir link de redefinição</button>
+            <button type="button" class="btn-secondary" id="btn-simular-expirado">Simular link expirado</button>
+            <a href="index.html" class="links__item">Voltar ao login</a>
+          </div>
+        </div>
+
+        <div class="auth-step" id="etapa-expirado" hidden>
+          <h1 class="auth__title">Link expirado</h1>
+          <div class="auth-status-box auth-status-box--erro" role="alert">
+            Este link de redefinição expirou ou já foi utilizado. Solicite um novo link para continuar.
+          </div>
+          <div class="auth-actions-stack">
+            <button type="button" class="btn-primary" id="btn-solicitar-novo">Solicitar novo link</button>
+            <a href="index.html" class="links__item">Voltar ao login</a>
+          </div>
+        </div>
+
+        <div class="auth-step" id="etapa-nova-senha" hidden>
+          <h1 class="auth__title">Definir nova senha</h1>
+          <p class="auth__subtitle">Escolha uma nova senha forte para proteger sua conta.</p>
+
+          <form id="form-nova-senha" novalidate>
+            <div class="field">
+              <label for="nova-senha" class="field__label">Nova senha</label>
+              <div class="field__password">
+                <input type="password" id="nova-senha" class="field__input field__input--password" placeholder="Digite a nova senha" autocomplete="new-password" required>
+                <button type="button" id="toggle-nova-senha" class="field__toggle" aria-label="Mostrar senha" aria-controls="nova-senha">Mostrar</button>
+              </div>
+
+              <div class="forca-senha" id="rec-forca" data-nivel="0" aria-live="polite">
+                <div class="forca-senha__barras" aria-hidden="true">
+                  <span class="forca-senha__seg"></span>
+                  <span class="forca-senha__seg"></span>
+                  <span class="forca-senha__seg"></span>
+                  <span class="forca-senha__seg"></span>
+                </div>
+                <p class="forca-senha__texto" id="rec-forca-texto">Força: Digite uma senha</p>
+              </div>
+
+              <ul class="rules" aria-label="Requisitos da senha">
+                <li class="rules__item" data-regra="tamanho"><span class="rules__icon" aria-hidden="true">×</span><span>Mínimo de 8 caracteres</span></li>
+                <li class="rules__item" data-regra="maiuscula"><span class="rules__icon" aria-hidden="true">×</span><span>Uma letra maiúscula</span></li>
+                <li class="rules__item" data-regra="numero"><span class="rules__icon" aria-hidden="true">×</span><span>Um número</span></li>
+                <li class="rules__item" data-regra="simbolo"><span class="rules__icon" aria-hidden="true">×</span><span>Um símbolo (!@#$)</span></li>
+              </ul>
+            </div>
+
+            <div class="field">
+              <label for="confirma-nova-senha" class="field__label">Confirmar nova senha</label>
+              <input type="password" id="confirma-nova-senha" class="field__input" placeholder="Repita a nova senha" autocomplete="new-password" required>
+              <p class="field__erro" id="erro-confirma-nova" role="alert" hidden></p>
+            </div>
+
+            <button type="submit" class="btn" id="btn-salvar-nova" disabled>Salvar nova senha</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="auth__brand" aria-labelledby="rec-brand-title">
+      <div class="auth__brand-inner">
+        <img src="brand/logo-veltria-dark.svg" alt="Veltria" class="auth__brand-logo">
+        <span class="auth__brand-tag">Segurança e privacidade</span>
+        <h2 id="rec-brand-title" class="auth__brand-title">Acesso protegido em todas as etapas.</h2>
+        <p class="auth__brand-text">
+          Mesmo durante a recuperação de acesso, seus consentimentos e preferências permanecem preservados sob seu controle.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/feedback.js"></script>
+  <script src="js/esqueci-senha.js"></script>
+</body>
+</html>

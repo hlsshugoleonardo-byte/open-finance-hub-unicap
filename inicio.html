@@ -3,16 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Início · Open Finance Hub</title>
-
-  <!-- Fonte Inter (Google Fonts) -->
+  <title>Início · Veltria</title>
+  <link rel="icon" type="image/svg+xml" href="brand/icon-veltria.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IM+Fell+DW+Pica:ital@0;1&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
-
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
-  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/modal.css">
   <link rel="stylesheet" href="css/inicio.css">
   <script src="js/tema.js"></script>
@@ -20,31 +19,66 @@
 <body>
 
   <div class="app">
-
-   
     <div class="overlay" id="overlay" hidden></div>
 
-   
     <aside class="sidebar" id="sidebar">
-      <p class="sidebar__logo">Open <span>Finance</span></p>
+      <div class="sidebar__header">
+        <a href="inicio.html" class="sidebar__brand" aria-label="Veltria">
+          <img src="brand/logo-veltria.svg" alt="Veltria" class="brand-logo--light">
+          <img src="brand/logo-veltria-dark.svg" alt="Veltria" class="brand-logo--dark">
+        </a>
+        <button type="button" class="sidebar__close" id="btn-fechar-menu" aria-label="Fechar menu">×</button>
+      </div>
 
       <nav class="menu" aria-label="Navegação principal">
         <ul class="menu__list">
-          <li><a href="inicio.html" class="menu__link is-active" aria-current="page">Início</a></li>
-          <li><a href="instituicoes.html" class="menu__link">Instituições</a></li>
-          <li><a href="extrato.html" class="menu__link">Extrato</a></li>
-          <li><a href="fluxo.html" class="menu__link">Fluxo</a></li>
+          <li>
+            <a href="inicio.html" class="menu__link is-active" aria-current="page">
+              <svg class="menu__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+              <span>Início</span>
+            </a>
+          </li>
+          <li>
+            <a href="instituicoes.html" class="menu__link">
+              <svg class="menu__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 22h18"/><path d="M6 18v-7"/><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M12 2 2 7h20L12 2Z"/></svg>
+              <span>Instituições</span>
+            </a>
+          </li>
+          <li>
+            <a href="extrato.html" class="menu__link">
+              <svg class="menu__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/></svg>
+              <span>Extrato</span>
+            </a>
+          </li>
+          <li>
+            <a href="fluxo.html" class="menu__link">
+              <svg class="menu__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+              <span>Fluxo de caixa</span>
+            </a>
+          </li>
+          <li>
+            <a href="configuracoes.html" class="menu__link">
+              <svg class="menu__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+              <span>Configurações</span>
+            </a>
+          </li>
         </ul>
       </nav>
+
+      <div class="sidebar__footer">
+        <a href="configuracoes.html" class="sidebar__user">
+          <span class="profile__avatar js-user-avatar" aria-hidden="true">AS</span>
+          <span class="profile__info">
+            <span class="profile__name js-user-name">Ana Souza</span>
+            <span class="profile__email js-user-email">ana@email.com</span>
+          </span>
+        </a>
+      </div>
     </aside>
 
-   
     <div class="content">
-
-      
       <header class="topbar">
         <div class="topbar__left">
-        
           <button
             type="button"
             class="hamburger"
@@ -56,21 +90,25 @@
             <span class="hamburger__bar"></span>
             <span class="hamburger__bar"></span>
           </button>
-          <h1 class="topbar__title" id="titulo-tela">Início</h1>
+          <div class="topbar__titles">
+            <h1 class="topbar__title" id="titulo-tela">Início</h1>
+            <p class="topbar__desc">Visão consolidada do seu patrimônio e indicadores públicos</p>
+          </div>
         </div>
 
         <div class="topbar__right">
           <button type="button" class="tema-btn js-tema" aria-pressed="false">Modo escuro</button>
           <div class="profile-wrap">
             <button type="button" class="profile" id="btn-perfil" aria-haspopup="menu" aria-expanded="false" aria-controls="menu-perfil">
-              <span class="profile__avatar" aria-hidden="true">AS</span>
+              <span class="profile__avatar js-user-avatar" aria-hidden="true">AS</span>
               <span class="profile__info">
-                <span class="profile__name">Ana Souza</span>
-                <span class="profile__email">ana@email.com</span>
+                <span class="profile__name js-user-name">Ana Souza</span>
+                <span class="profile__email js-user-email">ana@email.com</span>
               </span>
             </button>
             <ul class="profile-menu" id="menu-perfil" role="menu" hidden>
-              <li role="none"><button type="button" role="menuitem" class="profile-menu__item" id="btn-cadastro">Meu cadastro</button></li>
+              <li role="none"><button type="button" role="menuitem" class="profile-menu__item" id="btn-cadastro">Perfil e configurações</button></li>
+              <li role="none"><a href="configuracoes.html#consentimentos" role="menuitem" class="profile-menu__item">Consentimentos ativos</a></li>
               <li role="none"><button type="button" role="menuitem" class="profile-menu__item profile-menu__item--sair" id="btn-sair">Sair</button></li>
             </ul>
           </div>
@@ -78,47 +116,98 @@
       </header>
 
       <main class="main" id="conteudo">
+        <section class="estado-vazio" id="inicio-vazio" hidden>
+          <svg class="estado-vazio__ilustra" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <rect width="64" height="64" rx="16" fill="currentColor" fill-opacity="0.1"/>
+            <path d="M16 20L32 46L48 20" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="16" cy="20" r="3" fill="currentColor"/>
+            <circle cx="48" cy="20" r="3" fill="currentColor"/>
+            <circle cx="32" cy="46" r="3" fill="currentColor"/>
+          </svg>
+          <h2 class="estado-vazio__titulo">Seu patrimônio começa aqui</h2>
+          <p class="estado-vazio__texto">Conecte ao menos uma instituição financeira para visualizar seus saldos consolidados, gráficos e projeções.</p>
+          <a href="instituicoes.html" class="btn-primary">Conectar instituição</a>
+        </section>
 
-        <div class="summary">
-          <section class="card card--total" aria-labelledby="total-label">
-            <h2 class="card__label" id="total-label">Patrimônio total</h2>
-            <p class="card__total" id="total">R$ 0,00</p>
-            <p class="card__note" id="total-nota"></p>
-          </section>
-
-          <section class="card card--chart" aria-labelledby="chart-label">
-            <h2 class="card__titulo" id="chart-label">Composição do patrimônio (R$)</h2>
-
-            <div class="card__corpo">
-              <div class="donut-wrap" id="donut-wrap">
-                <canvas id="grafico-rosca" role="img" aria-label="Gráfico de rosca da composição do patrimônio"></canvas>
+        <div id="inicio-conteudo">
+          <div class="hero-grid">
+            <section class="card card--total" aria-labelledby="total-label">
+              <div>
+                <h2 class="card__label" id="total-label">Patrimônio total consolidado</h2>
+                <p class="card__total" id="total">R$ 0,00</p>
+                <p class="card__note" id="total-nota"></p>
               </div>
-              <p class="donut-vazio" id="donut-vazio" hidden>Conecte uma instituição para ver a composição.</p>
+              <div class="card__total-meta">
+                <span id="total-referencia">Referência: Set/2026</span>
+                <a href="instituicoes.html" class="card__total-link">Gerenciar conexões</a>
+              </div>
+            </section>
 
-              <ul class="legend" id="legenda"></ul>
-            </div>
-          </section>
+            <section class="card card--chart" aria-labelledby="chart-label">
+              <h2 class="card__titulo" id="chart-label">Composição do patrimônio</h2>
+              <div class="card__corpo">
+                <div class="donut-wrap" id="donut-wrap">
+                  <canvas id="grafico-rosca" role="img" aria-label="Gráfico de rosca da composição do patrimônio"></canvas>
+                </div>
+                <p class="donut-vazio" id="donut-vazio" hidden>Conecte uma instituição para ver a composição.</p>
+                <ul class="legend" id="legenda"></ul>
+              </div>
+            </section>
+          </div>
         </div>
 
+        <section aria-label="Resumo por categoria patrimonial">
+          <div class="kpi-row" id="kpi-row"></div>
+        </section>
+
         <section aria-labelledby="inst-titulo">
-          <h2 class="section-title" id="inst-titulo">Por instituição</h2>
+          <div class="section-head">
+            <h2 class="section-title" id="inst-titulo">Por instituição</h2>
+            <a href="configuracoes.html#consentimentos" class="section-link">Gerenciar consentimentos</a>
+          </div>
           <ul class="inst-list" id="inst-lista"></ul>
         </section>
 
-        <section class="card card--mercado" aria-labelledby="mercado-titulo">
-          <h2 class="mercado__title" id="mercado-titulo">Mercado hoje</h2>
-          <div class="mercado" id="mercado" aria-live="polite">
-            <p class="mercado__msg">Carregando indicadores…</p>
-          </div>
-        </section>
+        <div class="dados-externos">
+          <section class="card--pix" aria-labelledby="pix-titulo">
+            <div class="pix__head">
+              <div>
+                <h2 class="pix__title" id="pix-titulo">Panorama do Pix no Brasil</h2>
+                <p class="pix__sub">Estatísticas agregadas do ecossistema nacional (independente dos seus dados pessoais)</p>
+              </div>
+              <span class="badge badge--info">Dados nacionais</span>
+            </div>
+            <div class="pix__grid" id="pix-dados" aria-live="polite">
+              <div class="skeleton-box"></div>
+              <div class="skeleton-box"></div>
+            </div>
+            <p class="pix__fonte" id="pix-fonte">Fonte: Banco Central do Brasil · Dados Abertos do Pix</p>
+          </section>
 
+          <section class="card card--mercado" aria-labelledby="mercado-titulo">
+            <h2 class="mercado__title" id="mercado-titulo">Mercado hoje</h2>
+            <div class="mercado" id="mercado" aria-live="polite">
+              <div class="skeleton-box"></div>
+              <div class="skeleton-box"></div>
+            </div>
+          </section>
+        </div>
       </main>
+
+      <footer class="app-footer">
+        <span>Veltria · Inteligência que conecta seu dinheiro. Dados pessoais baseados em amostra pública anonimizada (MoneyVis / EuroVis 2023); indicadores via Banco Central do Brasil. Nubank, Inter e Itaú pertencem aos respectivos titulares.</span>
+        <div class="app-footer__links">
+          <a href="configuracoes.html#consentimentos">Consentimentos</a>
+          <a href="instituicoes.html">Instituições</a>
+        </div>
+      </footer>
     </div>
   </div>
 
   <script src="js/vendor/chart.umd.js"></script>
   <script src="js/dados.js"></script>
   <script src="js/estado.js"></script>
+  <script src="js/feedback.js"></script>
   <script src="js/layout.js"></script>
   <script src="js/inicio.js"></script>
 </body>

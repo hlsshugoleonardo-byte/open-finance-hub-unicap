@@ -1,0 +1,106 @@
+:root {
+  --cor-navy:        #102A43;
+  --cor-azul:        #1769AA;
+  --cor-azul-hover:  #12548A;
+  --cor-azul-suave:  #E6F0FA;
+  --cor-turquesa:    #20A6A6;
+  --cor-turq-suave:  #E0F4F4;
+  --cor-amarelo:     #F3BD45;
+  --cor-amarelo-bg:  #FEF6DF;
+
+  --cor-pri:         #1769AA;
+  --cor-pri2:        #E6F0FA;
+  --cor-on:          #FFFFFF;
+  --cor-btn:         #1769AA;
+  --cor-brand:       #102A43;
+  --cor-brand-2:     #1769AA;
+
+  --cor-ok:          #0B7A4B;
+  --cor-okbg:        #E1F5EC;
+  --cor-bad:         #B91C1C;
+  --cor-badbg:       #FEE2E2;
+  --cor-bad-btn:     #B91C1C;
+  --cor-wn:          #92400E;
+  --cor-wnbg:        #FEF3C7;
+
+  --cor-bg:          #F3F6FA;
+  --cor-sidebar:     #FFFFFF;
+  --cor-sf:          #FFFFFF;
+  --cor-sf-alt:      #EBF1F7;
+  --cor-tx:          #102A43;
+  --cor-mu:          #486077;
+  --cor-ln:          #D5DFE9;
+  --cor-input-ln:    #7A8B9E;
+  --cor-sombra:      rgba(16, 42, 67, 0.08);
+  --cor-sombra-md:   rgba(16, 42, 67, 0.14);
+
+  --cor-nu:          #820AD1;
+  --cor-in:          #EC6C00;
+  --cor-it:          #0A3D91;
+
+  --font-family:       "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-28-extrabold: 800 28px/1.2 var(--font-family);
+  --font-22-extrabold: 800 22px/1.25 var(--font-family);
+  --font-16-extrabold: 700 16px/1.35 var(--font-family);
+  --font-14-regular:   400 14px/1.5 var(--font-family);
+  --font-12-semibold:  600 12px/1.4 var(--font-family);
+  --font-12-regular:   400 12px/1.45 var(--font-family);
+
+  --esp-4:  4px;
+  --esp-8:  8px;
+  --esp-12: 12px;
+  --esp-16: 16px;
+  --esp-20: 20px;
+  --esp-24: 24px;
+  --esp-32: 32px;
+
+  --raio-8:  8px;
+  --raio-10: 10px;
+  --raio-12: 12px;
+  --raio-14: 14px;
+  --raio-16: 16px;
+  --raio-20: 20px;
+
+  --largura-sidebar: 256px;
+  color-scheme: light;
+}
+
+:root[data-tema="dark"],
+:root[data-theme="dark"] {
+  --cor-navy:        #F1F5F9;
+  --cor-azul:        #5BA4E0;
+  --cor-azul-hover:  #74B5E8;
+  --cor-azul-suave:  rgba(91, 164, 224, 0.16);
+  --cor-turquesa:    #4FB3B3;
+  --cor-turq-suave:  rgba(79, 179, 179, 0.16);
+  --cor-amarelo:     #F3BD45;
+  --cor-amarelo-bg:  rgba(243, 189, 69, 0.16);
+
+  --cor-pri:         #5BA4E0;
+  --cor-pri2:        rgba(91, 164, 224, 0.16);
+  --cor-on:          #FFFFFF;
+  --cor-btn:         #1769AA;
+  --cor-brand:       #0C1A29;
+  --cor-brand-2:     #142A42;
+
+  --cor-ok:          #4ADE80;
+  --cor-okbg:        rgba(74, 222, 128, 0.14);
+  --cor-bad:         #F87171;
+  --cor-badbg:       rgba(248, 113, 113, 0.15);
+  --cor-bad-btn:     #DC2626;
+  --cor-wn:          #F3BD45;
+  --cor-wnbg:        rgba(243, 189, 69, 0.16);
+
+  --cor-bg:          #101820;
+  --cor-sidebar:     #142331;
+  --cor-sf:          #1C2C3A;
+  --cor-sf-alt:      #152433;
+  --cor-tx:          #F1F5F9;
+  --cor-mu:          #A9B8C6;
+  --cor-ln:          #304252;
+  --cor-input-ln:    #5A7185;
+  --cor-sombra:      rgba(0, 0, 0, 0.35);
+  --cor-sombra-md:   rgba(0, 0, 0, 0.5);
+
+  color-scheme: dark;
+}

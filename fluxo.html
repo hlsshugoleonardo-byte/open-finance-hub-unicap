@@ -3,16 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Fluxo · Open Finance Hub</title>
-
-  
+  <title>Fluxo de caixa · Veltria</title>
+  <link rel="icon" type="image/svg+xml" href="brand/icon-veltria.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IM+Fell+DW+Pica:ital@0;1&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
-
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
-  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/modal.css">
   <link rel="stylesheet" href="css/fluxo.css">
   <script src="js/tema.js"></script>
@@ -20,28 +19,64 @@
 <body class="pg-fluxo">
 
   <div class="app">
-
-    
     <div class="overlay" id="overlay" hidden></div>
 
-    
     <aside class="sidebar" id="sidebar">
-      <p class="sidebar__logo">Open <span>Finance</span></p>
+      <div class="sidebar__header">
+        <a href="inicio.html" class="sidebar__brand" aria-label="Veltria">
+          <img src="brand/logo-veltria.svg" alt="Veltria" class="brand-logo--light">
+          <img src="brand/logo-veltria-dark.svg" alt="Veltria" class="brand-logo--dark">
+        </a>
+        <button type="button" class="sidebar__close" id="btn-fechar-menu" aria-label="Fechar menu">×</button>
+      </div>
 
       <nav class="menu" aria-label="Navegação principal">
         <ul class="menu__list">
-          <li><a href="inicio.html" class="menu__link">Início</a></li>
-          <li><a href="instituicoes.html" class="menu__link">Instituições</a></li>
-          <li><a href="extrato.html" class="menu__link">Extrato</a></li>
-          <li><a href="fluxo.html" class="menu__link is-active" aria-current="page">Fluxo</a></li>
+          <li>
+            <a href="inicio.html" class="menu__link">
+              <svg class="menu__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+              <span>Início</span>
+            </a>
+          </li>
+          <li>
+            <a href="instituicoes.html" class="menu__link">
+              <svg class="menu__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 22h18"/><path d="M6 18v-7"/><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M12 2 2 7h20L12 2Z"/></svg>
+              <span>Instituições</span>
+            </a>
+          </li>
+          <li>
+            <a href="extrato.html" class="menu__link">
+              <svg class="menu__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/></svg>
+              <span>Extrato</span>
+            </a>
+          </li>
+          <li>
+            <a href="fluxo.html" class="menu__link is-active" aria-current="page">
+              <svg class="menu__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+              <span>Fluxo de caixa</span>
+            </a>
+          </li>
+          <li>
+            <a href="configuracoes.html" class="menu__link">
+              <svg class="menu__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+              <span>Configurações</span>
+            </a>
+          </li>
         </ul>
       </nav>
+
+      <div class="sidebar__footer">
+        <a href="configuracoes.html" class="sidebar__user">
+          <span class="profile__avatar js-user-avatar" aria-hidden="true">AS</span>
+          <span class="profile__info">
+            <span class="profile__name js-user-name">Ana Souza</span>
+            <span class="profile__email js-user-email">ana@email.com</span>
+          </span>
+        </a>
+      </div>
     </aside>
 
-    
     <div class="content">
-
-      
       <header class="topbar">
         <div class="topbar__left">
           <button
@@ -55,21 +90,25 @@
             <span class="hamburger__bar"></span>
             <span class="hamburger__bar"></span>
           </button>
-          <h1 class="topbar__title">Fluxo<span class="topbar__extra"> de caixa</span></h1>
+          <div class="topbar__titles">
+            <h1 class="topbar__title">Fluxo de caixa</h1>
+            <p class="topbar__desc">Projeção de saldo com base nos seus lançamentos recorrentes e metas</p>
+          </div>
         </div>
 
         <div class="topbar__right">
           <button type="button" class="tema-btn js-tema" aria-pressed="false">Modo escuro</button>
           <div class="profile-wrap">
             <button type="button" class="profile" id="btn-perfil" aria-haspopup="menu" aria-expanded="false" aria-controls="menu-perfil">
-              <span class="profile__avatar" aria-hidden="true">AS</span>
+              <span class="profile__avatar js-user-avatar" aria-hidden="true">AS</span>
               <span class="profile__info">
-                <span class="profile__name">Ana Souza</span>
-                <span class="profile__email">ana@email.com</span>
+                <span class="profile__name js-user-name">Ana Souza</span>
+                <span class="profile__email js-user-email">ana@email.com</span>
               </span>
             </button>
             <ul class="profile-menu" id="menu-perfil" role="menu" hidden>
-              <li role="none"><button type="button" role="menuitem" class="profile-menu__item" id="btn-cadastro">Meu cadastro</button></li>
+              <li role="none"><button type="button" role="menuitem" class="profile-menu__item" id="btn-cadastro">Perfil e configurações</button></li>
+              <li role="none"><a href="configuracoes.html#consentimentos" role="menuitem" class="profile-menu__item">Consentimentos ativos</a></li>
               <li role="none"><button type="button" role="menuitem" class="profile-menu__item profile-menu__item--sair" id="btn-sair">Sair</button></li>
             </ul>
           </div>
@@ -77,22 +116,16 @@
       </header>
 
       <main class="main" id="conteudo">
-
-        <div class="flx">
-
-          <section class="flx-card flx-resumo" aria-labelledby="flx-rotulo">
-            <div class="flx-topo">
-              <div>
-                <p class="flx-card__label" id="flx-rotulo">Saldo projetado em <span id="flx-mes">Ago/2027</span></p>
-                <p class="flx-card__total" id="flx-saldo">R$ 0,00</p>
-              </div>
-              <div class="flx-horizonte" role="group" aria-label="Período da projeção">
-                <button type="button" class="flx-chip" data-meses="3" aria-pressed="false">3 meses</button>
-                <button type="button" class="flx-chip" data-meses="6" aria-pressed="false">6 meses</button>
-                <button type="button" class="flx-chip" data-meses="12" aria-pressed="true">12 meses</button>
+        <div class="flx-hero">
+          <section class="flx-card flx-resumo" aria-labelledby="flx-grafico-titulo">
+            <div class="flx-chart-head">
+              <h2 class="flx-grafico__title" id="flx-grafico-titulo">Evolução do saldo (R$)</h2>
+              <div class="flx-legenda" aria-hidden="true">
+                <span class="flx-legenda__item"><span class="flx-legenda__linha flx-legenda__linha--real"></span>Histórico real</span>
+                <span class="flx-legenda__item"><span class="flx-legenda__linha flx-legenda__linha--proj"></span>Projeção</span>
+                <span class="flx-legenda__item"><span class="flx-legenda__linha flx-legenda__linha--meta"></span>Metas</span>
               </div>
             </div>
-            <h2 class="flx-grafico__title" id="flx-grafico-titulo">Evolução do saldo projetado (R$)</h2>
             <div class="flx-chart-wrap">
               <canvas id="grafico-linha" role="img" aria-labelledby="flx-grafico-titulo" aria-label="Gráfico de linha da evolução do saldo projetado"></canvas>
             </div>
@@ -100,51 +133,80 @@
             <table class="sr-only" id="flx-tabela"></table>
           </section>
 
-          <div class="flx-lateral">
-            <section class="flx-card flx-rec" aria-labelledby="flx-rec-titulo">
-              <h2 class="flx-rec__title" id="flx-rec-titulo">Recorrentes considerados</h2>
-              <ul id="flx-rec-lista"></ul>
-            </section>
+          <section class="flx-saldo-card" aria-labelledby="flx-rotulo">
+            <div>
+              <p class="flx-card__label" id="flx-rotulo">Saldo projetado em <span id="flx-mes">Ago/2027</span></p>
+              <p class="flx-card__total" id="flx-saldo">R$ 0,00</p>
+              <span class="flx-pill">Projeção recorrente</span>
+            </div>
+            <div>
+              <p class="flx-card__label" style="margin-bottom: 8px;">Horizonte</p>
+              <div class="flx-horizonte" role="group" aria-label="Período da projeção">
+                <button type="button" class="flx-chip" data-meses="3" aria-pressed="false">3 meses</button>
+                <button type="button" class="flx-chip" data-meses="6" aria-pressed="false">6 meses</button>
+                <button type="button" class="flx-chip" data-meses="12" aria-pressed="true">12 meses</button>
+              </div>
+            </div>
+          </section>
+        </div>
 
-            <section class="flx-card flx-metas" aria-labelledby="metas-titulo">
-              <h2 class="flx-rec__title" id="metas-titulo">Metas</h2>
-              <form id="form-meta" novalidate>
-                <label class="campo__rotulo" for="meta-nome">Nome</label>
-                <input class="campo" type="text" id="meta-nome" placeholder="Nome da meta" autocomplete="off">
+        <div class="flx-bottom">
+          <section class="flx-card flx-rec" aria-labelledby="flx-rec-titulo">
+            <h2 class="flx-rec__title" id="flx-rec-titulo">Recorrentes considerados</h2>
+            <ul id="flx-rec-lista"></ul>
+          </section>
 
-                <label class="campo__rotulo" for="meta-valor">Valor (R$)</label>
-                <input class="campo" type="text" id="meta-valor" inputmode="decimal" placeholder="Valor" autocomplete="off">
-
-                <label class="campo__rotulo" for="meta-mes">Mês</label>
-                <input class="campo" type="month" id="meta-mes" placeholder="AAAA-MM" min="2026-09" autocomplete="off">
-
-                <p class="aviso-erro" id="meta-erro" role="alert" hidden></p>
+          <section class="flx-card flx-metas" aria-labelledby="metas-titulo">
+            <h2 class="flx-rec__title" id="metas-titulo">Metas financeiras</h2>
+            <form id="form-meta" novalidate>
+              <div class="metas-form-grid">
+                <div>
+                  <label class="campo__rotulo" for="meta-nome">Nome</label>
+                  <input class="campo" type="text" id="meta-nome" placeholder="Ex.: Reserva de emergência" autocomplete="off">
+                </div>
+                <div>
+                  <label class="campo__rotulo" for="meta-valor">Valor (R$)</label>
+                  <input class="campo" type="text" id="meta-valor" inputmode="decimal" placeholder="10.000,00" autocomplete="off">
+                </div>
+                <div>
+                  <label class="campo__rotulo" for="meta-mes">Mês alvo</label>
+                  <input class="campo" type="month" id="meta-mes" min="2026-09" autocomplete="off">
+                </div>
                 <button type="submit" class="flx-botao" id="meta-enviar">Adicionar meta</button>
-              </form>
-              <p class="metas-status" id="metas-status" role="status" hidden></p>
-
-              <ul class="metas-lista" id="metas-lista" aria-live="polite"></ul>
-            </section>
-          </div>
-
+              </div>
+              <p class="aviso-erro" id="meta-erro" role="alert" hidden style="margin-top: 12px;"></p>
+            </form>
+            <p class="metas-status" id="metas-status" role="status" hidden></p>
+            <ul class="metas-lista" id="metas-lista" aria-live="polite"></ul>
+          </section>
         </div>
       </main>
+
+      <footer class="app-footer">
+        <span>Veltria · Projeção calculada exclusivamente sobre dados reais da conta conectada.</span>
+        <div class="app-footer__links">
+          <a href="extrato.html">Ver extrato</a>
+          <a href="instituicoes.html">Instituições</a>
+        </div>
+      </footer>
     </div>
   </div>
 
-  <!-- Modal: editar meta -->
   <div class="modal hidden" id="modal-editar">
     <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="editar-titulo">
-      <h2 class="modal__title" id="editar-titulo">Editar meta</h2>
+      <div class="modal__top">
+        <h2 class="modal__title" id="editar-titulo">Editar meta</h2>
+        <button type="button" class="modal__close" id="editar-x" aria-label="Fechar modal">×</button>
+      </div>
       <form id="form-editar" novalidate>
         <label class="campo__rotulo" for="editar-nome">Nome</label>
         <input class="campo" type="text" id="editar-nome" autocomplete="off">
         <label class="campo__rotulo" for="editar-valor">Valor (R$)</label>
         <input class="campo" type="text" id="editar-valor" inputmode="decimal" autocomplete="off">
         <label class="campo__rotulo" for="editar-mes">Mês</label>
-        <input class="campo" type="month" id="editar-mes" placeholder="AAAA-MM" min="2026-09" autocomplete="off">
-        <p class="aviso-erro" id="editar-erro" role="alert" hidden></p>
-        <div class="modal__actions">
+        <input class="campo" type="month" id="editar-mes" min="2026-09" autocomplete="off">
+        <p class="aviso-erro" id="editar-erro" role="alert" hidden style="margin-top: 12px;"></p>
+        <div class="modal__actions" style="margin-top: 16px;">
           <button type="button" class="modal__btn modal__btn--outline" id="editar-cancelar">Cancelar</button>
           <button type="submit" class="modal__btn modal__btn--solid" id="editar-salvar">Salvar</button>
         </div>
@@ -152,10 +214,12 @@
     </div>
   </div>
 
-  <!-- Modal: confirmar exclusão -->
   <div class="modal hidden" id="modal-excluir">
-    <div class="modal__box modal__box--alerta" role="dialog" aria-modal="true" aria-labelledby="excluir-titulo" aria-describedby="excluir-texto">
-      <h2 class="modal__title" id="excluir-titulo">Excluir meta?</h2>
+    <div class="modal__box modal__box--alerta" role="alertdialog" aria-modal="true" aria-labelledby="excluir-titulo" aria-describedby="excluir-texto">
+      <div class="modal__top">
+        <h2 class="modal__title" id="excluir-titulo">Excluir meta?</h2>
+        <button type="button" class="modal__close" id="excluir-x" aria-label="Fechar modal">×</button>
+      </div>
       <p class="modal__text" id="excluir-texto">Esta ação não pode ser desfeita.</p>
       <div class="modal__actions">
         <button type="button" class="modal__btn modal__btn--outline" id="excluir-cancelar">Cancelar</button>
@@ -167,6 +231,7 @@
   <script src="js/vendor/chart.umd.js"></script>
   <script src="js/dados.js"></script>
   <script src="js/estado.js"></script>
+  <script src="js/feedback.js"></script>
   <script src="js/layout.js"></script>
   <script src="js/config.js"></script>
   <script src="js/back4app.js"></script>

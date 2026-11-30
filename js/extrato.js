@@ -1,43 +1,38 @@
-/* Extrato: filtros + tabela + gráfico de barras (Chart.js) que acompanha os filtros.
-   Os dados vêm de js/dados.js (gerado de dados/transacoes.json). */
-
 const { linhas, instituicoes } = window.DADOS;
 
-const SEM_GASTO = new Set(['Investimentos', 'Poupança']); // dinheiro movido para a Inter, não é gasto
+const SEM_GASTO = new Set(['Investimentos', 'Poupança']);
 const MAX_BARRAS = 6;
 
 const campos = {
   busca: document.getElementById('busca'),
-  inst:  document.getElementById('instituicao'),
-  cat:   document.getElementById('categoria'),
-  de:    document.getElementById('de'),
-  ate:   document.getElementById('ate'),
+  inst: document.getElementById('instituicao'),
+  cat: document.getElementById('categoria'),
+  de: document.getElementById('de'),
+  ate: document.getElementById('ate'),
 };
 
 let grafico = null;
-const estreito = window.matchMedia('(max-width: 700px)'); // celular: barras na horizontal
+const estreito = window.matchMedia('(max-width: 700px)');
 
-/* ---------- Preenche os selects ---------- */
 function montarSelects() {
   const valorInst = campos.inst.value;
-  campos.inst.replaceChildren(new Option('Instituição', ''));
+  campos.inst.replaceChildren(new Option('Todas as instituições', ''));
   instituicoes.forEach((i) => {
     const on = OFH.conectada(i.id);
-    const opt = new Option(on ? i.id : `${i.id} (desconectado)`, i.id);
+    const opt = new Option(on ? i.id : `${i.id} (desconectada)`, i.id);
     opt.disabled = !on;
     campos.inst.appendChild(opt);
   });
   campos.inst.value = OFH.conectada(valorInst) ? valorInst : '';
 
   const valorCat = campos.cat.value;
-  campos.cat.replaceChildren(new Option('Categoria', ''));
+  campos.cat.replaceChildren(new Option('Todas as categorias', ''));
   [...new Set(linhas.map((l) => l.cat))].sort((a, b) => a.localeCompare(b, 'pt-BR'))
     .forEach((c) => campos.cat.appendChild(new Option(c, c)));
   campos.cat.value = valorCat;
 }
 
-/* ---------- Textos auxiliares ---------- */
-const dataBR = (mes) => mes.split('-').reverse().join('/'); // "2026-09" -> "09/2026"
+const dataBR = (mes) => mes.split('-').reverse().join('/');
 
 function textoPeriodo(de, ate) {
   if (de && ate) {
@@ -49,14 +44,13 @@ function textoPeriodo(de, ate) {
 
 const descricao = (l) => `${l.cat} · ${l.qtd} ${l.qtd === 1 ? 'transação' : 'transações'}`;
 
-/* ---------- Gráfico de barras: gastos por categoria ---------- */
 const rotulosNasBarras = {
   id: 'rotulosNasBarras',
   afterDatasetsDraw(chart) {
     const { ctx } = chart;
     const cores = OFH.cores();
     ctx.save();
-    ctx.font = '800 12px Inter, sans-serif';
+    ctx.font = '700 12px Inter, sans-serif';
     ctx.fillStyle = cores.tx;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'bottom';
@@ -65,7 +59,6 @@ const rotulosNasBarras = {
     chart.getDatasetMeta(0).data.forEach((barra, i) => {
       const texto = OFH.moeda(chart.data.datasets[0].data[i]);
       if (horizontal) {
-        // sem espaço à direita da barra: escreve o valor dentro dela
         if (barra.x + 6 + ctx.measureText(texto).width > chart.width - 4) {
           ctx.textAlign = 'right'; ctx.fillStyle = '#fff';
           ctx.fillText(texto, barra.x - 8, barra.y);
@@ -73,8 +66,9 @@ const rotulosNasBarras = {
         } else {
           ctx.fillText(texto, barra.x + 6, barra.y);
         }
+      } else {
+        ctx.fillText(texto, barra.x, barra.y - 4);
       }
-      else ctx.fillText(texto, barra.x, barra.y - 4);
     });
     ctx.restore();
   },
@@ -121,9 +115,9 @@ function desenharGrafico(lista) {
       datasets: [{
         label: 'Gasto (R$)',
         data: itens.map(([, v]) => v),
-        backgroundColor: cores.btn,
+        backgroundColor: cores.pri,
         borderRadius: 8,
-        maxBarThickness: 96,
+        maxBarThickness: 84,
       }],
     },
     options: {
@@ -145,7 +139,6 @@ function desenharGrafico(lista) {
   );
 }
 
-/* ---------- Atualização geral ---------- */
 function atualizar() {
   const { busca, inst, cat, de, ate } = campos;
   const periodoInvalido = Boolean(de.value && ate.value && de.value > ate.value);
@@ -171,7 +164,16 @@ function atualizar() {
       && (!ate.value || l.mes <= ate.value))
     .sort((a, b) => b.mes.localeCompare(a.mes) || Math.abs(b.valor) - Math.abs(a.valor));
 
-  /* tabela */
+  const receitas = lista.filter((l) => l.valor > 0).reduce((s, l) => s + l.valor, 0);
+  const despesas = lista.filter((l) => l.valor < 0).reduce((s, l) => s + l.valor, 0);
+  const saldoLiquido = receitas + despesas;
+
+  document.getElementById('resumo-receitas').textContent = `+${OFH.moeda(receitas)}`;
+  document.getElementById('resumo-despesas').textContent = OFH.moeda(despesas);
+  const saldoEl = document.getElementById('resumo-saldo');
+  saldoEl.textContent = (saldoLiquido > 0 ? '+' : '') + OFH.moeda(saldoLiquido);
+  saldoEl.className = 'xtr-kpi__valor' + (saldoLiquido > 0 ? ' xtr-kpi__valor--pos' : saldoLiquido < 0 ? ' xtr-kpi__valor--neg' : '');
+
   const tbody = document.getElementById('tx-linhas');
   tbody.replaceChildren(...lista.map((l) => {
     const tr = document.createElement('tr');
@@ -181,8 +183,8 @@ function atualizar() {
       tr.appendChild(td);
     });
     const tdValor = document.createElement('td');
-    tdValor.className = 'tx__num tx__valor' + (l.valor > 0 ? ' tx__valor--pos' : '');
-    tdValor.textContent = OFH.moeda(l.valor);
+    tdValor.className = 'tx__num tx__valor ' + (l.valor > 0 ? 'tx__valor--pos' : 'tx__valor--neg');
+    tdValor.textContent = (l.valor > 0 ? '+' : '') + OFH.moeda(l.valor);
     tr.appendChild(tdValor);
     return tr;
   }));
@@ -193,9 +195,8 @@ function atualizar() {
     ? 'Ajuste o período para ver resultados.'
     : 'Altere os filtros para ver resultados.';
 
-  document.getElementById('total').textContent = OFH.moeda(lista.reduce((soma, l) => soma + l.valor, 0));
+  document.getElementById('total').textContent = (saldoLiquido > 0 ? '+' : '') + OFH.moeda(saldoLiquido);
 
-  /* chips */
   const chips = [];
   if (termo) chips.push(`Busca: ${busca.value.trim()}`);
   if (inst.value) chips.push(inst.value);
@@ -218,6 +219,7 @@ Object.values(campos).forEach((campo) => campo.addEventListener('input', atualiz
 document.getElementById('limpar').addEventListener('click', () => {
   Object.values(campos).forEach((campo) => { campo.value = ''; });
   atualizar();
+  VeltriaUI.toast('Filtros limpos.', 'info');
   campos.busca.focus();
 });
 

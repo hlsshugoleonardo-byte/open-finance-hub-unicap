@@ -3,16 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Instituições · Open Finance Hub</title>
-
- 
+  <title>Instituições · Veltria</title>
+  <link rel="icon" type="image/svg+xml" href="brand/icon-veltria.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IM+Fell+DW+Pica:ital@0;1&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
-
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
-  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/modal.css">
   <link rel="stylesheet" href="css/instituicoes.css">
   <script src="js/tema.js"></script>
@@ -20,29 +19,64 @@
 <body>
 
   <div class="app">
-
-    
     <div class="overlay" id="overlay" hidden></div>
 
-    
     <aside class="sidebar" id="sidebar">
-      <p class="sidebar__logo">Open <span>Finance</span></p>
+      <div class="sidebar__header">
+        <a href="inicio.html" class="sidebar__brand" aria-label="Veltria">
+          <img src="brand/logo-veltria.svg" alt="Veltria" class="brand-logo--light">
+          <img src="brand/logo-veltria-dark.svg" alt="Veltria" class="brand-logo--dark">
+        </a>
+        <button type="button" class="sidebar__close" id="btn-fechar-menu" aria-label="Fechar menu">×</button>
+      </div>
 
       <nav class="menu" aria-label="Navegação principal">
         <ul class="menu__list">
-          <li><a href="inicio.html" class="menu__link">Início</a></li>
-          
-          <li><a href="instituicoes.html" class="menu__link is-active" aria-current="page">Instituições</a></li>
-          <li><a href="extrato.html" class="menu__link">Extrato</a></li>
-          <li><a href="fluxo.html" class="menu__link">Fluxo</a></li>
+          <li>
+            <a href="inicio.html" class="menu__link">
+              <svg class="menu__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+              <span>Início</span>
+            </a>
+          </li>
+          <li>
+            <a href="instituicoes.html" class="menu__link is-active" aria-current="page">
+              <svg class="menu__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 22h18"/><path d="M6 18v-7"/><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M12 2 2 7h20L12 2Z"/></svg>
+              <span>Instituições</span>
+            </a>
+          </li>
+          <li>
+            <a href="extrato.html" class="menu__link">
+              <svg class="menu__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/></svg>
+              <span>Extrato</span>
+            </a>
+          </li>
+          <li>
+            <a href="fluxo.html" class="menu__link">
+              <svg class="menu__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+              <span>Fluxo de caixa</span>
+            </a>
+          </li>
+          <li>
+            <a href="configuracoes.html" class="menu__link">
+              <svg class="menu__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+              <span>Configurações</span>
+            </a>
+          </li>
         </ul>
       </nav>
+
+      <div class="sidebar__footer">
+        <a href="configuracoes.html" class="sidebar__user">
+          <span class="profile__avatar js-user-avatar" aria-hidden="true">AS</span>
+          <span class="profile__info">
+            <span class="profile__name js-user-name">Ana Souza</span>
+            <span class="profile__email js-user-email">ana@email.com</span>
+          </span>
+        </a>
+      </div>
     </aside>
 
-    
     <div class="content">
-
-      
       <header class="topbar">
         <div class="topbar__left">
           <button
@@ -56,21 +90,25 @@
             <span class="hamburger__bar"></span>
             <span class="hamburger__bar"></span>
           </button>
-          <h1 class="topbar__title">Instituições</h1>
+          <div class="topbar__titles">
+            <h1 class="topbar__title">Instituições</h1>
+            <p class="topbar__desc">Controle quais bancos compartilham dados com a Veltria</p>
+          </div>
         </div>
 
         <div class="topbar__right">
           <button type="button" class="tema-btn js-tema" aria-pressed="false">Modo escuro</button>
           <div class="profile-wrap">
             <button type="button" class="profile" id="btn-perfil" aria-haspopup="menu" aria-expanded="false" aria-controls="menu-perfil">
-              <span class="profile__avatar" aria-hidden="true">AS</span>
+              <span class="profile__avatar js-user-avatar" aria-hidden="true">AS</span>
               <span class="profile__info">
-                <span class="profile__name">Ana Souza</span>
-                <span class="profile__email">ana@email.com</span>
+                <span class="profile__name js-user-name">Ana Souza</span>
+                <span class="profile__email js-user-email">ana@email.com</span>
               </span>
             </button>
             <ul class="profile-menu" id="menu-perfil" role="menu" hidden>
-              <li role="none"><button type="button" role="menuitem" class="profile-menu__item" id="btn-cadastro">Meu cadastro</button></li>
+              <li role="none"><button type="button" role="menuitem" class="profile-menu__item" id="btn-cadastro">Perfil e configurações</button></li>
+              <li role="none"><a href="configuracoes.html#consentimentos" role="menuitem" class="profile-menu__item">Consentimentos ativos</a></li>
               <li role="none"><button type="button" role="menuitem" class="profile-menu__item profile-menu__item--sair" id="btn-sair">Sair</button></li>
             </ul>
           </div>
@@ -78,133 +116,292 @@
       </header>
 
       <main class="main" id="conteudo">
+        <div class="inst-toolbar">
+          <p class="inst-toolbar__texto">Gerencie suas conexões Open Finance ou vincule uma nova instituição.</p>
+          <button type="button" class="btn-primary" id="btn-nova-conta">+ Vincular nova conta</button>
+        </div>
 
-        <p class="intro">Escolha quais instituições compartilham dados com o Hub.</p>
+        <section class="inst-resumo" aria-label="Resumo das instituições">
+          <div class="inst-resumo__card">
+            <p class="inst-resumo__label">Conectadas</p>
+            <p class="inst-resumo__valor" id="cnt-conectadas">0</p>
+          </div>
+          <div class="inst-resumo__card">
+            <p class="inst-resumo__label">Disponíveis</p>
+            <p class="inst-resumo__valor" id="cnt-disponiveis">0</p>
+          </div>
+          <div class="inst-resumo__card">
+            <p class="inst-resumo__label">Total</p>
+            <p class="inst-resumo__valor" id="cnt-total">3</p>
+          </div>
+        </section>
 
-        
         <ul class="conn-list" id="lista-instituicoes">
-
-          
           <li>
-            <article class="conn conn--on" data-nome="Nubank">
-              <div class="conn__top">
-                <span class="inst-logo inst-logo--nu" aria-hidden="true">Nu</span>
+            <article class="conn conn--on" data-nome="Nubank" data-tipo="Conta corrente e cartão">
+              <div class="conn__left">
+                <span class="inst-logo inst-logo--lg inst-logo--nu" aria-hidden="true">Nu</span>
                 <div class="conn__info">
-                  <h2 class="conn__name">Nubank</h2>
-                  <p class="conn__desc">Dados compartilhados</p>
+                  <div class="conn__title-row">
+                    <h2 class="conn__name">Nubank</h2>
+                    <span class="badge badge--on">Conectada</span>
+                  </div>
+                  <span class="selo-compartilhado">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+                    <span class="conn__desc">Compartilhamento autorizado</span>
+                  </span>
+                  <p class="conn__meta">Conta corrente e cartão</p>
                 </div>
-                <span class="badge badge--on">Conectado</span>
               </div>
-              <button type="button" class="conn__btn conn__btn--outline">Revogar acesso</button>
+              <div class="conn__actions">
+                <button type="button" class="conn__btn conn__btn--outline">Revogar acesso</button>
+              </div>
             </article>
           </li>
 
-          
           <li>
-            <article class="conn conn--on" data-nome="Inter">
-              <div class="conn__top">
-                <span class="inst-logo inst-logo--in" aria-hidden="true">In</span>
+            <article class="conn conn--on" data-nome="Inter" data-tipo="Investimentos e poupança">
+              <div class="conn__left">
+                <span class="inst-logo inst-logo--lg inst-logo--in" aria-hidden="true">In</span>
                 <div class="conn__info">
-                  <h2 class="conn__name">Inter</h2>
-                  <p class="conn__desc">Dados compartilhados</p>
+                  <div class="conn__title-row">
+                    <h2 class="conn__name">Inter</h2>
+                    <span class="badge badge--on">Conectada</span>
+                  </div>
+                  <span class="selo-compartilhado">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+                    <span class="conn__desc">Compartilhamento autorizado</span>
+                  </span>
+                  <p class="conn__meta">Investimentos e poupança</p>
                 </div>
-                <span class="badge badge--on">Conectado</span>
               </div>
-              <button type="button" class="conn__btn conn__btn--outline">Revogar acesso</button>
+              <div class="conn__actions">
+                <button type="button" class="conn__btn conn__btn--outline">Revogar acesso</button>
+              </div>
             </article>
           </li>
 
-          
           <li>
-            <article class="conn conn--off" data-nome="Itaú">
-              <div class="conn__top">
-                <span class="inst-logo inst-logo--it" aria-hidden="true">It</span>
+            <article class="conn conn--off" data-nome="Itaú" data-tipo="Cartão de crédito e faturas">
+              <div class="conn__left">
+                <span class="inst-logo inst-logo--lg inst-logo--it" aria-hidden="true">It</span>
                 <div class="conn__info">
-                  <h2 class="conn__name">Itaú</h2>
-                  <p class="conn__desc">Sem compartilhamento</p>
+                  <div class="conn__title-row">
+                    <h2 class="conn__name">Itaú</h2>
+                    <span class="badge badge--off">Desconectada</span>
+                  </div>
+                  <span class="selo-compartilhado selo-compartilhado--off">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+                    <span class="conn__desc">Sem compartilhamento</span>
+                  </span>
+                  <p class="conn__meta">Cartão de crédito e faturas</p>
                 </div>
-                <span class="badge badge--off">Desconectado</span>
               </div>
-              <button type="button" class="conn__btn conn__btn--solid">Conectar</button>
+              <div class="conn__actions">
+                <button type="button" class="conn__btn conn__btn--solid">Conectar</button>
+              </div>
             </article>
           </li>
-
         </ul>
 
-       
         <p class="sr-only" id="aviso-status" role="status" aria-live="polite"></p>
-
       </main>
+
+      <footer class="app-footer">
+        <span>Nubank, Inter, Itaú e demais instituições citadas são marcas registradas de seus respectivos titulares. Fluxo simulado para fins acadêmicos.</span>
+        <div class="app-footer__links">
+          <a href="configuracoes.html#consentimentos">Ver consentimentos</a>
+        </div>
+      </footer>
     </div>
   </div>
 
-
-<div class="modal hidden" id="modal-revogar">
-  <div
-    class="modal__box modal__box--alerta"
-    role="alertdialog"
-    aria-modal="true"
-    aria-labelledby="modal-titulo"
-    aria-describedby="modal-texto">
-    <div class="modal__head">
-      <svg class="modal__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
-        <path d="M12 3.5 2.8 20h18.4L12 3.5Z"/><path d="M12 10v5" stroke-linecap="round"/><circle cx="12" cy="17.6" r=".6" fill="currentColor"/>
-      </svg>
-      <h2 class="modal__title" id="modal-titulo">Revogar acesso?</h2>
-    </div>
-    <p class="modal__text" id="modal-texto">
-      O Hub deixa de mostrar saldos e transações desta instituição, e os valores consolidados são recalculados. Você pode conectar de novo depois.
-    </p>
-
-    <div class="modal__actions">
-      <button type="button" class="modal__btn modal__btn--outline" id="modal-voltar">Voltar</button>
-      <button type="button" class="modal__btn modal__btn--danger" id="modal-confirmar">Revogar</button>
+  <div class="modal hidden" id="modal-revogar">
+    <div
+      class="modal__box modal__box--alerta"
+      role="alertdialog"
+      aria-modal="true"
+      aria-labelledby="modal-titulo"
+      aria-describedby="modal-texto">
+      <div class="modal__top">
+        <div class="modal__head">
+          <svg class="modal__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3.5 2.8 20h18.4L12 3.5Z"/><path d="M12 10v5" stroke-linecap="round"/><circle cx="12" cy="17.6" r=".6" fill="currentColor"/>
+          </svg>
+          <h2 class="modal__title" id="modal-titulo">Revogar acesso?</h2>
+        </div>
+        <button type="button" class="modal__close" id="modal-revogar-x" aria-label="Fechar modal">×</button>
+      </div>
+      <p class="modal__text" id="modal-texto">
+        A Veltria deixa de exibir saldos e transações desta instituição, e os totais consolidados são recalculados. Você pode autorizar novamente quando quiser.
+      </p>
+      <div class="modal__actions">
+        <button type="button" class="modal__btn modal__btn--outline" id="modal-voltar">Voltar</button>
+        <button type="button" class="modal__btn modal__btn--danger" id="modal-confirmar">Revogar</button>
+      </div>
     </div>
   </div>
-</div>
 
-<div class="modal hidden" id="modal-conectar">
-  <div
-    class="modal__box"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="modal-conectar-titulo">
-    <h2 class="modal__title" id="modal-conectar-titulo">Confirme os dados antes de conectar</h2>
+  <div class="modal hidden" id="modal-conectar">
+    <div
+      class="modal__box"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-conectar-titulo">
+      <div class="modal__top">
+        <h2 class="modal__title" id="modal-conectar-titulo">Reconectar instituição</h2>
+        <button type="button" class="modal__close" id="modal-conectar-x" aria-label="Fechar modal">×</button>
+      </div>
 
-    
+      <p class="aviso-info" id="aviso-expirado" hidden>O consentimento anterior expirou. Confirme abaixo para renovar por mais 12 meses.</p>
+
       <ul class="modal__list">
-      <li class="modal__row">
-        <span class="modal__label">Instituição</span>
-        <span class="modal__value" id="modal-conectar-instituicao">Itaú</span>
-      </li>
-      <li class="modal__row">
-        <span class="modal__label">Titular</span>
-        <span class="modal__value">Ana Souza</span>
-      </li>
-      <li class="modal__row">
-        <span class="modal__label">Tipo</span>
-        <span class="modal__value">Conta corrente</span>
-      </li>
-      <li class="modal__row">
-        <span class="modal__label">Agência</span>
-        <span class="modal__value">1234</span>
-      </li>
-    </ul>
+        <li class="modal__row"><span class="modal__label">Instituição</span><span class="modal__value" id="modal-conectar-instituicao">Itaú</span></li>
+        <li class="modal__row"><span class="modal__label">Titular</span><span class="modal__value js-user-name">Ana Souza</span></li>
+        <li class="modal__row"><span class="modal__label">Tipo</span><span class="modal__value" id="modal-conectar-tipo">Cartão de crédito e faturas</span></li>
+        <li class="modal__row"><span class="modal__label">Validade</span><span class="modal__value">12 meses</span></li>
+      </ul>
 
-    <p class="modal__info">
-      <span aria-hidden="true">&#9432;</span>
-      Ao confirmar, você autoriza o compartilhamento das informações.
-    </p>
+      <p class="modal__info">Ao confirmar, você autoriza apenas a leitura de dados pela Veltria. É possível revogar a qualquer momento.</p>
 
-    <div class="modal__actions">
-      <button type="button" class="modal__btn modal__btn--outline" id="modal-conectar-voltar">Voltar</button>
-      <button type="button" class="modal__btn modal__btn--solid" id="modal-conectar-confirmar">Confirmar</button>
+      <div class="modal__actions">
+        <button type="button" class="modal__btn modal__btn--outline" id="modal-conectar-voltar">Voltar</button>
+        <button type="button" class="modal__btn modal__btn--solid" id="modal-conectar-confirmar">Confirmar conexão</button>
+      </div>
     </div>
   </div>
-</div>
+
+  <div class="modal hidden" id="modal-nova-conta">
+    <div
+      class="modal__box modal__box--lg"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="nova-conta-titulo">
+      <div class="modal__top">
+        <div>
+          <p class="stepper__label" id="nova-etapa-rotulo">Etapa 1 de 6</p>
+          <h2 class="modal__title" id="nova-conta-titulo">Vincular nova conta bancária</h2>
+        </div>
+        <button type="button" class="modal__close" id="nova-conta-x" aria-label="Fechar modal">×</button>
+      </div>
+
+      <div class="stepper" id="nova-stepper" aria-hidden="true">
+        <span class="stepper__dot"></span>
+        <span class="stepper__dot"></span>
+        <span class="stepper__dot"></span>
+        <span class="stepper__dot"></span>
+        <span class="stepper__dot"></span>
+        <span class="stepper__dot"></span>
+      </div>
+
+      <div id="nova-passo-1">
+        <p class="modal__text">Escolha a instituição financeira que deseja vincular à Veltria:</p>
+        <div class="banco-opcoes" id="nova-lista-bancos"></div>
+        <div class="modal-campo">
+          <label for="nova-tipo-conta">Tipo de conta</label>
+          <select id="nova-tipo-conta">
+            <option value="Conta corrente">Conta corrente</option>
+            <option value="Cartão de crédito e faturas">Cartão de crédito e faturas</option>
+            <option value="Investimentos e poupança">Investimentos e poupança</option>
+          </select>
+        </div>
+        <p class="aviso-erro" id="nova-p1-erro" role="alert" hidden>Selecione uma instituição para continuar.</p>
+        <div class="modal__actions">
+          <button type="button" class="modal__btn modal__btn--outline" id="nova-cancelar">Cancelar</button>
+          <button type="button" class="modal__btn modal__btn--solid" id="nova-p1-avancar">Continuar</button>
+        </div>
+      </div>
+
+      <div id="nova-passo-2" hidden>
+        <p class="aviso-info" id="nova-aviso-negado" hidden>Você optou por não autorizar na etapa anterior. Revise os termos caso queira tentar novamente.</p>
+        <p class="modal__text">Entenda como os dados de <strong id="nova-p2-inst">—</strong> serão usados na Veltria:</p>
+        <ul class="modal__list">
+          <li class="modal__row"><span class="modal__label">Dados</span><span class="modal__value">Cadastro, saldos, extrato e faturas</span></li>
+          <li class="modal__row"><span class="modal__label">Finalidade</span><span class="modal__value">Visão consolidada e fluxo de caixa</span></li>
+          <li class="modal__row"><span class="modal__label">Prazo</span><span class="modal__value">12 meses (revogável a qualquer momento)</span></li>
+        </ul>
+        <p class="modal__info">Permissão exclusiva de leitura. Nenhuma movimentação financeira pode ser realizada pela Veltria.</p>
+        <div class="modal__actions">
+          <button type="button" class="modal__btn modal__btn--outline" id="nova-p2-voltar">Voltar</button>
+          <button type="button" class="modal__btn modal__btn--solid" id="nova-p2-avancar">Escolher dados</button>
+        </div>
+      </div>
+
+      <div id="nova-passo-3" hidden>
+        <p class="modal__text">Marque quais informações deseja compartilhar:</p>
+        <div class="escopo-lista" id="nova-escopo-lista">
+          <label class="escopo-item">
+            <input type="checkbox" value="Dados cadastrais" checked>
+            <div><strong>Dados cadastrais</strong><span>Nome do titular e identificação básica da conta.</span></div>
+          </label>
+          <label class="escopo-item">
+            <input type="checkbox" value="Contas e saldos" checked>
+            <div><strong>Contas e saldos</strong><span>Saldo disponível e limites da conta.</span></div>
+          </label>
+          <label class="escopo-item">
+            <input type="checkbox" value="Transações e faturas" checked>
+            <div><strong>Transações e faturas</strong><span>Histórico para o extrato unificado e projeções.</span></div>
+          </label>
+        </div>
+        <p class="aviso-erro" id="nova-p3-erro" role="alert" hidden>Selecione pelo menos um item para autorizar.</p>
+        <div class="modal__actions">
+          <button type="button" class="modal__btn modal__btn--outline" id="nova-p3-negar">Negar autorização</button>
+          <button type="button" class="modal__btn modal__btn--solid" id="nova-p3-avancar">Ir para a instituição</button>
+        </div>
+      </div>
+
+      <div id="nova-passo-4" hidden>
+        <div class="redirect-box">
+          <div class="spinner" aria-hidden="true"></div>
+          <p class="modal__title">Redirecionando para <span id="nova-p4-inst">—</span>…</p>
+          <p class="modal__text">Ambiente simulado de redirecionamento seguro do Open Finance.</p>
+        </div>
+        <div class="modal__actions">
+          <button type="button" class="modal__btn modal__btn--outline" id="nova-p4-erro">Simular erro de conexão</button>
+          <button type="button" class="modal__btn modal__btn--solid" id="nova-p4-avancar">Continuar na instituição</button>
+        </div>
+      </div>
+
+      <div id="nova-passo-erro" hidden>
+        <p class="aviso-erro" role="alert">Não foi possível completar a comunicação com a instituição neste momento. Nenhum dado foi compartilhado.</p>
+        <div class="modal__actions">
+          <button type="button" class="modal__btn modal__btn--outline" id="nova-perro-cancelar">Cancelar</button>
+          <button type="button" class="modal__btn modal__btn--solid" id="nova-perro-tentar">Tentar novamente</button>
+        </div>
+      </div>
+
+      <div id="nova-passo-5" hidden>
+        <p class="modal__text">Confirme no ambiente de <strong id="nova-p5-inst">—</strong> que deseja liberar o acesso de leitura para a Veltria.</p>
+        <ul class="modal__list">
+          <li class="modal__row"><span class="modal__label">Solicitante</span><span class="modal__value">Veltria</span></li>
+          <li class="modal__row"><span class="modal__label">Tipo</span><span class="modal__value" id="nova-p5-tipo">—</span></li>
+          <li class="modal__row"><span class="modal__label">Escopos</span><span class="modal__value" id="nova-p5-escopos">—</span></li>
+          <li class="modal__row"><span class="modal__label">Validade</span><span class="modal__value">12 meses</span></li>
+        </ul>
+        <div class="modal__actions">
+          <button type="button" class="modal__btn modal__btn--outline" id="nova-p5-negar">Não autorizar</button>
+          <button type="button" class="modal__btn modal__btn--solid" id="nova-confirmar">Autorizar e vincular</button>
+        </div>
+      </div>
+
+      <div id="nova-passo-6" hidden>
+        <p class="aviso-info" role="status">Conta vinculada com sucesso. O consentimento já pode ser gerenciado em Configurações.</p>
+        <ul class="modal__list">
+          <li class="modal__row"><span class="modal__label">Instituição</span><span class="modal__value" id="nova-p6-inst">—</span></li>
+          <li class="modal__row"><span class="modal__label">Status</span><span class="modal__value">Compartilhamento autorizado</span></li>
+          <li class="modal__row"><span class="modal__label">Validade</span><span class="modal__value" id="nova-p6-validade">—</span></li>
+        </ul>
+        <div class="modal__actions">
+          <a href="configuracoes.html#consentimentos" class="modal__btn modal__btn--outline">Gerenciar em Configurações</a>
+          <button type="button" class="modal__btn modal__btn--solid" id="nova-concluir">Concluir</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <script src="js/dados.js"></script>
   <script src="js/estado.js"></script>
+  <script src="js/feedback.js"></script>
   <script src="js/layout.js"></script>
   <script src="js/instituicoes.js"></script>
 </body>

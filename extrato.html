@@ -3,16 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Extrato · Open Finance Hub</title>
-
-
+  <title>Extrato · Veltria</title>
+  <link rel="icon" type="image/svg+xml" href="brand/icon-veltria.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IM+Fell+DW+Pica:ital@0;1&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
-
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
-  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/modal.css">
   <link rel="stylesheet" href="css/extrato.css">
   <script src="js/tema.js"></script>
@@ -20,28 +19,64 @@
 <body>
 
   <div class="app">
-
-    
     <div class="overlay" id="overlay" hidden></div>
 
-    
     <aside class="sidebar" id="sidebar">
-      <p class="sidebar__logo">Open <span>Finance</span></p>
+      <div class="sidebar__header">
+        <a href="inicio.html" class="sidebar__brand" aria-label="Veltria">
+          <img src="brand/logo-veltria.svg" alt="Veltria" class="brand-logo--light">
+          <img src="brand/logo-veltria-dark.svg" alt="Veltria" class="brand-logo--dark">
+        </a>
+        <button type="button" class="sidebar__close" id="btn-fechar-menu" aria-label="Fechar menu">×</button>
+      </div>
 
       <nav class="menu" aria-label="Navegação principal">
         <ul class="menu__list">
-          <li><a href="inicio.html" class="menu__link">Início</a></li>
-          <li><a href="instituicoes.html" class="menu__link">Instituições</a></li>
-          <li><a href="extrato.html" class="menu__link is-active" aria-current="page">Extrato</a></li>
-          <li><a href="fluxo.html" class="menu__link">Fluxo</a></li>
+          <li>
+            <a href="inicio.html" class="menu__link">
+              <svg class="menu__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+              <span>Início</span>
+            </a>
+          </li>
+          <li>
+            <a href="instituicoes.html" class="menu__link">
+              <svg class="menu__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 22h18"/><path d="M6 18v-7"/><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M12 2 2 7h20L12 2Z"/></svg>
+              <span>Instituições</span>
+            </a>
+          </li>
+          <li>
+            <a href="extrato.html" class="menu__link is-active" aria-current="page">
+              <svg class="menu__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/></svg>
+              <span>Extrato</span>
+            </a>
+          </li>
+          <li>
+            <a href="fluxo.html" class="menu__link">
+              <svg class="menu__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+              <span>Fluxo de caixa</span>
+            </a>
+          </li>
+          <li>
+            <a href="configuracoes.html" class="menu__link">
+              <svg class="menu__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+              <span>Configurações</span>
+            </a>
+          </li>
         </ul>
       </nav>
+
+      <div class="sidebar__footer">
+        <a href="configuracoes.html" class="sidebar__user">
+          <span class="profile__avatar js-user-avatar" aria-hidden="true">AS</span>
+          <span class="profile__info">
+            <span class="profile__name js-user-name">Ana Souza</span>
+            <span class="profile__email js-user-email">ana@email.com</span>
+          </span>
+        </a>
+      </div>
     </aside>
 
-   
     <div class="content">
-
-      
       <header class="topbar">
         <div class="topbar__left">
           <button
@@ -55,21 +90,25 @@
             <span class="hamburger__bar"></span>
             <span class="hamburger__bar"></span>
           </button>
-          <h1 class="topbar__title">Extrato</h1>
+          <div class="topbar__titles">
+            <h1 class="topbar__title">Extrato</h1>
+            <p class="topbar__desc">Acompanhe entradas, despesas e categorias de todas as contas conectadas</p>
+          </div>
         </div>
 
         <div class="topbar__right">
           <button type="button" class="tema-btn js-tema" aria-pressed="false">Modo escuro</button>
           <div class="profile-wrap">
             <button type="button" class="profile" id="btn-perfil" aria-haspopup="menu" aria-expanded="false" aria-controls="menu-perfil">
-              <span class="profile__avatar" aria-hidden="true">AS</span>
+              <span class="profile__avatar js-user-avatar" aria-hidden="true">AS</span>
               <span class="profile__info">
-                <span class="profile__name">Ana Souza</span>
-                <span class="profile__email">ana@email.com</span>
+                <span class="profile__name js-user-name">Ana Souza</span>
+                <span class="profile__email js-user-email">ana@email.com</span>
               </span>
             </button>
             <ul class="profile-menu" id="menu-perfil" role="menu" hidden>
-              <li role="none"><button type="button" role="menuitem" class="profile-menu__item" id="btn-cadastro">Meu cadastro</button></li>
+              <li role="none"><button type="button" role="menuitem" class="profile-menu__item" id="btn-cadastro">Perfil e configurações</button></li>
+              <li role="none"><a href="configuracoes.html#consentimentos" role="menuitem" class="profile-menu__item">Consentimentos ativos</a></li>
               <li role="none"><button type="button" role="menuitem" class="profile-menu__item profile-menu__item--sair" id="btn-sair">Sair</button></li>
             </ul>
           </div>
@@ -77,50 +116,62 @@
       </header>
 
       <main class="main" id="conteudo">
-
-       
-        <form class="filtros" role="search" aria-label="Filtrar transações" onsubmit="return false">
-          <label class="sr-only" for="busca">Buscar transação</label>
-          <input class="filtros__campo filtros__busca" type="search" id="busca" placeholder="Buscar transação">
-
-          <label class="sr-only" for="instituicao">Instituição</label>
-          <select class="filtros__campo" id="instituicao">
-            <option value="">Instituição</option>
-          </select>
-
-          <label class="sr-only" for="categoria">Categoria</label>
-          <select class="filtros__campo" id="categoria">
-            <option value="">Categoria</option>
-          </select>
-
-          <label class="sr-only" for="de">Período inicial (mês e ano)</label>
-          <input class="filtros__campo" type="month" id="de" aria-describedby="erro-datas">
-          <label class="sr-only" for="ate">Período final (mês e ano)</label>
-          <input class="filtros__campo" type="month" id="ate" aria-describedby="erro-datas">
-        </form>
-
-        
-        <p class="aviso-erro" id="erro-datas" role="alert" hidden></p>
-
-        <p class="dica-busca" id="dica-busca" hidden></p>
-
-        
-        <section class="aplicados" id="aplicados" aria-label="Filtros aplicados" hidden>
-          <div>
-            <p class="aplicados__rotulo">Filtros aplicados:</p>
-            <ul class="chips" id="chips"></ul>
-          </div>
-          <button type="button" class="link-btn" id="limpar">Limpar filtros</button>
+        <section class="xtr-resumo" aria-label="Resumo financeiro do período filtrado">
+          <article class="xtr-kpi">
+            <p class="xtr-kpi__label">Receitas</p>
+            <p class="xtr-kpi__valor xtr-kpi__valor--pos" id="resumo-receitas">R$ 0,00</p>
+          </article>
+          <article class="xtr-kpi">
+            <p class="xtr-kpi__label">Despesas</p>
+            <p class="xtr-kpi__valor xtr-kpi__valor--neg" id="resumo-despesas">R$ 0,00</p>
+          </article>
+          <article class="xtr-kpi">
+            <p class="xtr-kpi__label">Saldo líquido</p>
+            <p class="xtr-kpi__valor" id="resumo-saldo">R$ 0,00</p>
+          </article>
         </section>
 
-        
+        <section class="card filtros-card" aria-label="Filtros do extrato">
+          <form class="filtros" role="search" aria-label="Filtrar transações" onsubmit="return false">
+            <label class="sr-only" for="busca">Buscar transação</label>
+            <input class="filtros__campo filtros__busca" type="search" id="busca" placeholder="Buscar transação ou categoria">
+
+            <label class="sr-only" for="instituicao">Instituição</label>
+            <select class="filtros__campo" id="instituicao">
+              <option value="">Instituição</option>
+            </select>
+
+            <label class="sr-only" for="categoria">Categoria</label>
+            <select class="filtros__campo" id="categoria">
+              <option value="">Categoria</option>
+            </select>
+
+            <label class="sr-only" for="de">Período inicial (mês e ano)</label>
+            <input class="filtros__campo" type="month" id="de" aria-describedby="erro-datas">
+
+            <label class="sr-only" for="ate">Período final (mês e ano)</label>
+            <input class="filtros__campo" type="month" id="ate" aria-describedby="erro-datas">
+          </form>
+
+          <p class="aviso-erro" id="erro-datas" role="alert" hidden></p>
+          <p class="dica-busca" id="dica-busca" hidden></p>
+
+          <div class="aplicados" id="aplicados" aria-label="Filtros aplicados" hidden>
+            <div class="aplicados__wrap">
+              <p class="aplicados__rotulo">Filtros ativos:</p>
+              <ul class="chips" id="chips"></ul>
+            </div>
+            <button type="button" class="link-btn" id="limpar">Limpar filtros</button>
+          </div>
+        </section>
+
         <section class="card xtr-grafico" aria-labelledby="xtr-titulo">
           <h2 class="xtr-grafico__title" id="xtr-titulo">Gastos por categoria (R$)</h2>
           <div class="xtr-grafico__area" id="xtr-area">
             <canvas id="grafico-barras" role="img" aria-label="Gráfico de barras dos gastos por categoria"></canvas>
           </div>
           <p class="xtr-grafico__vazio" id="xtr-vazio" hidden>Sem gastos no período e nos filtros escolhidos.</p>
-          <p class="xtr-grafico__nota">Acompanha os filtros. Investimentos e poupança não entram em gastos.</p>
+          <p class="xtr-grafico__nota">Acompanha os filtros ativos. Investimentos e poupança não entram em gastos.</p>
           <table class="sr-only" id="xtr-tabela-acess"></table>
         </section>
 
@@ -139,23 +190,36 @@
               <tbody id="tx-linhas"></tbody>
             </table>
           </div>
-          <div class="vazio" id="vazio" hidden>
-            <p class="vazio__titulo">Nenhuma transação encontrada</p>
-            <p class="vazio__texto" id="vazio-texto">Ajuste o período para ver resultados.</p>
+          <div class="estado-vazio vazio" id="vazio" hidden>
+            <svg class="estado-vazio__ilustra" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <circle cx="28" cy="28" r="16" stroke="currentColor" stroke-width="3.5"/>
+              <path d="M40 40L52 52" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+            </svg>
+            <p class="estado-vazio__titulo">Nenhuma transação encontrada</p>
+            <p class="estado-vazio__texto" id="vazio-texto">Ajuste o período ou os filtros para ver resultados.</p>
           </div>
         </section>
 
         <p class="total" aria-live="polite">
-          <span>Total</span>
+          <span>Total do extrato filtrado</span>
           <span id="total">R$ 0,00</span>
         </p>
       </main>
+
+      <footer class="app-footer">
+        <span>Veltria · Base de transações anonimizadas (MoneyVis / EuroVis 2023).</span>
+        <div class="app-footer__links">
+          <a href="instituicoes.html">Instituições</a>
+          <a href="configuracoes.html#consentimentos">Consentimentos</a>
+        </div>
+      </footer>
     </div>
   </div>
 
   <script src="js/vendor/chart.umd.js"></script>
   <script src="js/dados.js"></script>
   <script src="js/estado.js"></script>
+  <script src="js/feedback.js"></script>
   <script src="js/layout.js"></script>
   <script src="js/extrato.js"></script>
 </body>

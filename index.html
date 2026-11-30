@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Entrar · Open Finance Hub</title>
-
- 
+  <title>Entrar · Veltria</title>
+  <link rel="icon" type="image/svg+xml" href="brand/icon-veltria.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IM+Fell+DW+Pica:ital@0;1&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
-
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/login.css">
   <script src="js/tema.js"></script>
 </head>
@@ -18,25 +18,18 @@
 
   <button type="button" class="tema-btn tema-btn--fixo js-tema" aria-pressed="false">Modo escuro</button>
 
-  
-  <main class="login">
+  <main class="auth">
+    <section class="auth__panel" aria-labelledby="form-title">
+      <div class="auth__box">
+        <a href="index.html" class="auth__logo-mobile" aria-label="Veltria">
+          <img src="brand/logo-veltria.svg" alt="Veltria" class="brand-logo--light">
+          <img src="brand/logo-veltria-dark.svg" alt="Veltria" class="brand-logo--dark">
+        </a>
 
- 
-    <section class="login__brand" aria-labelledby="brand-title">
-      <h1 id="brand-title" class="login__brand-title">Open Finance Hub</h1>
-      <p class="login__brand-text">
-        Reúna suas contas, cartões e investimentos em um só lugar, com filtros inteligentes, informações contextualizadas e confirmações claras em cada etapa.
-      </p>
-    </section>
-
-
-    <section class="login__panel" aria-labelledby="form-title">
-      <div class="login__box">
-        <h2 id="form-title" class="login__title">Acesse sua conta</h2>
+        <h1 id="form-title" class="auth__title">Acesse sua conta</h1>
+        <p class="auth__subtitle">Entre para acompanhar suas contas conectadas e projeções.</p>
 
         <form id="login-form" novalidate>
-
-        
           <div class="field">
             <label for="usuario" class="field__label">CPF ou e-mail</label>
             <input
@@ -47,8 +40,8 @@
               placeholder="Digite seu CPF ou e-mail"
               autocomplete="username"
               required>
+            <p class="field__erro" id="erro-usuario" role="alert" hidden></p>
           </div>
-
 
           <div class="field">
             <label for="senha" class="field__label">Senha</label>
@@ -58,9 +51,8 @@
                 id="senha"
                 name="senha"
                 class="field__input field__input--password"
-                placeholder="Crie uma senha"
+                placeholder="Digite sua senha"
                 autocomplete="current-password"
-                aria-describedby="regras-senha"
                 required>
               <button
                 type="button"
@@ -69,33 +61,9 @@
                 aria-label="Mostrar senha"
                 aria-controls="senha">Mostrar</button>
             </div>
+            <p class="field__erro" id="erro-senha" role="alert" hidden></p>
           </div>
 
-          
-          <ul id="regras-senha" class="rules" aria-label="Requisitos da senha">
-            <li class="rules__item" data-regra="tamanho">
-              <span class="rules__icon" aria-hidden="true">×</span>
-              <span>Mínimo de 8 caracteres</span>
-              <span class="sr-only rules__status">(pendente)</span>
-            </li>
-            <li class="rules__item" data-regra="maiuscula">
-              <span class="rules__icon" aria-hidden="true">×</span>
-              <span>Uma letra maiúscula</span>
-              <span class="sr-only rules__status">(pendente)</span>
-            </li>
-            <li class="rules__item" data-regra="numero">
-              <span class="rules__icon" aria-hidden="true">×</span>
-              <span>Um número</span>
-              <span class="sr-only rules__status">(pendente)</span>
-            </li>
-            <li class="rules__item" data-regra="simbolo">
-              <span class="rules__icon" aria-hidden="true">×</span>
-              <span>Um símbolo (!@#$)</span>
-              <span class="sr-only rules__status">(pendente)</span>
-            </li>
-          </ul>
-
-          
           <div class="check">
             <input type="checkbox" id="manter" name="manter" class="check__input">
             <label for="manter" class="check__label">Manter conectado</label>
@@ -103,17 +71,42 @@
 
           <button type="submit" class="btn">Entrar</button>
 
-          
           <div class="links">
-            <a href="#" class="links__item">Esqueci a senha</a>
-            <a href="#" class="links__item">Criar conta</a>
+            <a href="esqueci-senha.html" class="links__item">Esqueci minha senha</a>
+            <a href="cadastro.html" class="links__item">Criar conta</a>
           </div>
         </form>
       </div>
     </section>
 
+    <section class="auth__brand" aria-labelledby="brand-title">
+      <div class="auth__brand-inner">
+        <img src="brand/logo-veltria-dark.svg" alt="Veltria" class="auth__brand-logo">
+        <span class="auth__brand-tag">Ecossistema de inteligência financeira</span>
+        <h2 id="brand-title" class="auth__brand-title">Inteligência que conecta seu dinheiro.</h2>
+        <p class="auth__brand-text">
+          Mais conexão. Mais clareza. Mais controle. Reúna contas, cartões e investimentos em um único ambiente e decida o que compartilhar a qualquer momento.
+        </p>
+
+        <div class="auth__pillars">
+          <div class="auth__pillar">
+            <strong>Conexão</strong>
+            <span>Todas as instituições integradas com consentimento claro.</span>
+          </div>
+          <div class="auth__pillar">
+            <strong>Organização</strong>
+            <span>Extrato unificado, filtros precisos e visão de patrimônio.</span>
+          </div>
+          <div class="auth__pillar">
+            <strong>Inteligência</strong>
+            <span>Projeção de fluxo de caixa e metas acompanhadas mês a mês.</span>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
-  
+
+  <script src="js/feedback.js"></script>
   <script src="js/login.js"></script>
 </body>
 </html>

@@ -1,70 +1,63 @@
+(() => {
+  const form = document.getElementById('login-form');
+  const inputUsuario = document.getElementById('usuario');
+  const inputSenha = document.getElementById('senha');
+  const btnToggle = document.getElementById('toggle-senha');
+  const erroUsuario = document.getElementById('erro-usuario');
+  const erroSenha = document.getElementById('erro-senha');
 
-
-
-const form        = document.getElementById('login-form');
-const inputSenha  = document.getElementById('senha');
-const btnToggle   = document.getElementById('toggle-senha');
-const itensRegras = document.querySelectorAll('.rules__item');
-
-
-btnToggle.addEventListener('click', () => {
-  const estaOculta = inputSenha.type === 'password';
-
-  
-  inputSenha.type = estaOculta ? 'text' : 'password';
-
-  
-  btnToggle.textContent = estaOculta ? 'Ocultar' : 'Mostrar';
-  btnToggle.setAttribute('aria-label', estaOculta ? 'Ocultar senha' : 'Mostrar senha');
-});
-
-
-
-const regras = {
-  tamanho:   (valor) => valor.length >= 8,
-  maiuscula: (valor) => /[A-ZÀ-Ý]/.test(valor),
-  numero:    (valor) => /\d/.test(valor),
-  simbolo:   (valor) => /[^A-Za-z0-9\s]/.test(valor)
-};
-
-
-function atualizarItem(item, atendida) {
-  item.classList.toggle('is-ok', atendida);
-  item.querySelector('.rules__icon').textContent = atendida ? '✓' : '×';
-  item.querySelector('.rules__status').textContent = atendida ? '(atendido)' : '(pendente)';
-}
-
-
-function validarSenha() {
-  const valor = inputSenha.value;
-  let tudoOk = true;
-
-  itensRegras.forEach((item) => {
-    const atendida = regras[item.dataset.regra](valor);
-    atualizarItem(item, atendida);
-    if (!atendida) tudoOk = false;
-  });
-
-  return tudoOk;
-}
-
-
-inputSenha.addEventListener('input', validarSenha);
-
-
-form.addEventListener('submit', (evento) => {
-  evento.preventDefault(); 
-
-  
-  if (!validarSenha()) {
-    inputSenha.focus();
-    return;
+  const params = new URLSearchParams(window.location.search);
+  const msg = params.get('msg');
+  if (msg === 'conta-criada') {
+    VeltriaUI.toast('Conta criada com sucesso. Entre com seus dados.', 'ok');
+  } else if (msg === 'senha-redefinida') {
+    VeltriaUI.toast('Senha atualizada com sucesso. Faça login novamente.', 'ok');
   }
 
-  
-  
-  window.location.href = 'inicio.html';
-});
+  btnToggle.addEventListener('click', () => {
+    const oculta = inputSenha.type === 'password';
+    inputSenha.type = oculta ? 'text' : 'password';
+    btnToggle.textContent = oculta ? 'Ocultar' : 'Mostrar';
+    btnToggle.setAttribute('aria-label', oculta ? 'Ocultar senha' : 'Mostrar senha');
+  });
 
+  function definirErro(input, elErro, texto) {
+    elErro.textContent = texto;
+    elErro.hidden = !texto;
+    input.setAttribute('aria-invalid', String(Boolean(texto)));
+  }
 
-validarSenha();
+  inputUsuario.addEventListener('input', () => {
+    if (inputUsuario.value.trim()) definirErro(inputUsuario, erroUsuario, '');
+  });
+
+  inputSenha.addEventListener('input', () => {
+    if (inputSenha.value.length > 0) definirErro(inputSenha, erroSenha, '');
+  });
+
+  form.addEventListener('submit', (evento) => {
+    evento.preventDefault();
+    let valido = true;
+
+    if (!inputUsuario.value.trim()) {
+      definirErro(inputUsuario, erroUsuario, 'Informe seu CPF ou e-mail.');
+      valido = false;
+    } else {
+      definirErro(inputUsuario, erroUsuario, '');
+    }
+
+    if (!inputSenha.value) {
+      definirErro(inputSenha, erroSenha, 'Digite sua senha para entrar.');
+      valido = false;
+    } else {
+      definirErro(inputSenha, erroSenha, '');
+    }
+
+    if (!valido) {
+      (erroUsuario.hidden ? inputSenha : inputUsuario).focus();
+      return;
+    }
+
+    window.location.href = 'inicio.html';
+  });
+})();

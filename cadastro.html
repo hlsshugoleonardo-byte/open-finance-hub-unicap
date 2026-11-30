@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Criar conta · Veltria</title>
+  <link rel="icon" type="image/svg+xml" href="brand/icon-veltria.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/modal.css">
+  <link rel="stylesheet" href="css/login.css">
+  <script src="js/tema.js"></script>
+</head>
+<body>
+
+  <button type="button" class="tema-btn tema-btn--fixo js-tema" aria-pressed="false">Modo escuro</button>
+
+  <main class="auth">
+    <section class="auth__panel" aria-labelledby="cad-title">
+      <div class="auth__box">
+        <a href="index.html" class="auth__logo-mobile" aria-label="Veltria">
+          <img src="brand/logo-veltria.svg" alt="Veltria" class="brand-logo--light">
+          <img src="brand/logo-veltria-dark.svg" alt="Veltria" class="brand-logo--dark">
+        </a>
+
+        <h1 id="cad-title" class="auth__title">Crie sua conta</h1>
+        <p class="auth__subtitle">Comece a conectar suas instituições com transparência e controle.</p>
+
+        <form id="cadastro-form" novalidate>
+          <div class="field">
+            <label for="cad-nome" class="field__label">Nome completo</label>
+            <input type="text" id="cad-nome" class="field__input" placeholder="Ex.: Ana Souza" autocomplete="name" required>
+            <p class="field__erro" id="erro-nome" role="alert" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="cad-email" class="field__label">E-mail</label>
+            <input type="email" id="cad-email" class="field__input" placeholder="voce@exemplo.com" autocomplete="email" required>
+            <p class="field__erro" id="erro-email" role="alert" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="cad-senha" class="field__label">Crie uma senha</label>
+            <div class="field__password">
+              <input
+                type="password"
+                id="cad-senha"
+                class="field__input field__input--password"
+                placeholder="Crie uma senha forte"
+                autocomplete="new-password"
+                aria-describedby="regras-senha"
+                required>
+              <button type="button" id="toggle-cad-senha" class="field__toggle" aria-label="Mostrar senha" aria-controls="cad-senha">Mostrar</button>
+            </div>
+
+            <div class="forca-senha" id="forca-senha" data-nivel="0" aria-live="polite">
+              <div class="forca-senha__barras" aria-hidden="true">
+                <span class="forca-senha__seg"></span>
+                <span class="forca-senha__seg"></span>
+                <span class="forca-senha__seg"></span>
+                <span class="forca-senha__seg"></span>
+              </div>
+              <p class="forca-senha__texto" id="forca-texto">Força: Digite uma senha</p>
+            </div>
+
+            <ul id="regras-senha" class="rules" aria-label="Requisitos da senha">
+              <li class="rules__item" data-regra="tamanho">
+                <span class="rules__icon" aria-hidden="true">×</span>
+                <span>Mínimo de 8 caracteres</span>
+                <span class="sr-only rules__status">(pendente)</span>
+              </li>
+              <li class="rules__item" data-regra="maiuscula">
+                <span class="rules__icon" aria-hidden="true">×</span>
+                <span>Uma letra maiúscula</span>
+                <span class="sr-only rules__status">(pendente)</span>
+              </li>
+              <li class="rules__item" data-regra="numero">
+                <span class="rules__icon" aria-hidden="true">×</span>
+                <span>Um número</span>
+                <span class="sr-only rules__status">(pendente)</span>
+              </li>
+              <li class="rules__item" data-regra="simbolo">
+                <span class="rules__icon" aria-hidden="true">×</span>
+                <span>Um símbolo (!@#$)</span>
+                <span class="sr-only rules__status">(pendente)</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="field">
+            <label for="cad-confirmar" class="field__label">Confirmar senha</label>
+            <input type="password" id="cad-confirmar" class="field__input" placeholder="Repita a senha" autocomplete="new-password" required>
+            <p class="field__erro" id="erro-confirmar" role="alert" hidden></p>
+          </div>
+
+          <div class="check">
+            <input type="checkbox" id="cad-termos" class="check__input" required>
+            <label for="cad-termos" class="check__label">
+              Li e aceito os <button type="button" class="check__link" id="btn-abrir-termos">Termos de Uso e Aviso LGPD</button>
+            </label>
+          </div>
+
+          <button type="submit" class="btn" id="cad-enviar" disabled>Criar conta</button>
+
+          <div class="links">
+            <a href="index.html" class="links__item">Já tenho conta · Entrar</a>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="auth__brand" aria-labelledby="cad-brand-title">
+      <div class="auth__brand-inner">
+        <img src="brand/logo-veltria-dark.svg" alt="Veltria" class="auth__brand-logo">
+        <span class="auth__brand-tag">Controle total do seu consentimento</span>
+        <h2 id="cad-brand-title" class="auth__brand-title">Suas contas conectadas em um único lugar.</h2>
+        <p class="auth__brand-text">
+          Na Veltria, você escolhe exatamente quais dados cada instituição compartilha, acompanha a validade da permissão e pode revogar com um clique.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal hidden" id="modal-termos">
+    <div class="modal__box modal__box--lg" role="dialog" aria-modal="true" aria-labelledby="termos-titulo">
+      <div class="modal__top">
+        <h2 class="modal__title" id="termos-titulo">Termos de Uso e LGPD (Resumo)</h2>
+        <button type="button" class="modal__close" id="termos-fechar-x" aria-label="Fechar termos">×</button>
+      </div>
+      <p class="modal__text">
+        Este protótipo faz parte de um projeto acadêmico da UNICAP. Os dados financeiros exibidos nas telas internas são provenientes de base pública anonimizada (MoneyVis / EuroVis 2023) e indicadores públicos do Banco Central do Brasil.
+      </p>
+      <ul class="modal__list">
+        <li class="modal__row"><span class="modal__label">Dados usados</span><span class="modal__value">Nome, e-mail e preferências locais</span></li>
+        <li class="modal__row"><span class="modal__label">Finalidade</span><span class="modal__value">Visão consolidada e fluxo de caixa</span></li>
+        <li class="modal__row"><span class="modal__label">Prazo</span><span class="modal__value">Até revogação ou exclusão local</span></li>
+        <li class="modal__row"><span class="modal__label">Revogação</span><span class="modal__value">Configurações &gt; Consentimentos</span></li>
+      </ul>
+      <div class="modal__actions">
+        <button type="button" class="modal__btn modal__btn--solid" id="termos-fechar">Entendi</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/estado.js"></script>
+  <script src="js/feedback.js"></script>
+  <script src="js/cadastro.js"></script>
+</body>
+</html>

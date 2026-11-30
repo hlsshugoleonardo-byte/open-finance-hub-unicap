@@ -1,73 +1,198 @@
-  .intro {
+.inst-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--esp-12);
+}
+
+.inst-toolbar__texto {
   font: var(--font-14-regular);
   color: var(--cor-mu);
 }
 
-
-
-.conn-list {
+.inst-resumo {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--esp-16);
 }
 
-
-.conn {
-  display: flex;
-  flex-direction: column;
-  gap: var(--esp-12);
-  height: 100%;
-  padding: var(--esp-16);
+.inst-resumo__card {
+  padding: var(--esp-16) var(--esp-20);
   background: var(--cor-sf);
   border: 1px solid var(--cor-ln);
   border-radius: var(--raio-14);
 }
 
+.inst-resumo__label {
+  font: var(--font-12-semibold);
+  color: var(--cor-mu);
+}
 
-.conn__top {
+.inst-resumo__valor {
+  margin-top: 4px;
+  font: var(--font-28-extrabold);
+  color: var(--cor-tx);
+}
+
+.conn-list {
+  display: grid;
+  gap: var(--esp-16);
+}
+
+.conn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--esp-16);
+  padding: var(--esp-20) var(--esp-24);
+  background: var(--cor-sf);
+  border: 1px solid var(--cor-ln);
+  border-radius: var(--raio-16);
+}
+
+.conn__left {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-16);
+  min-width: 240px;
+  flex: 1;
+}
+
+.conn__info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.conn__title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--esp-8);
+}
+
+.conn__name {
+  font: var(--font-16-extrabold);
+  font-size: 18px;
+  color: var(--cor-tx);
+}
+
+.conn__meta {
+  font: var(--font-12-regular);
+  color: var(--cor-mu);
+}
+
+.conn__actions {
   display: flex;
   align-items: center;
   gap: var(--esp-12);
 }
 
-.conn__info { flex: 1; min-width: 0; }
-
-.conn__name { font: var(--font-14-regular); font-weight: 700; }
-.conn__desc { font: var(--font-12-regular); color: var(--cor-mu); }
-
-
-
-
 .conn__btn {
-  width: 100%;
-  height: 44px;
+  min-width: 160px;
+  min-height: 44px;
+  padding: 0 var(--esp-16);
   font: var(--font-14-regular);
-  font-weight: 700;
+  font-weight: 600;
   border-radius: var(--raio-10);
+  transition: background 0.15s ease, border-color 0.15s ease;
 }
-
 
 .conn__btn--outline {
-  color: var(--cor-pri);
+  color: var(--cor-bad);
   background: transparent;
-  border: 1px solid var(--cor-pri);
+  border: 1px solid var(--cor-bad);
 }
-.conn__btn--outline:hover { background: var(--cor-pri2); }
 
+.conn__btn--outline:hover {
+  background: var(--cor-badbg);
+}
 
 .conn__btn--solid {
   color: var(--cor-on);
   background: var(--cor-btn);
   border: 1px solid var(--cor-btn);
 }
-.conn__btn--solid:hover { filter: brightness(1.12); }
 
-
-.conn__btn:focus-visible {
-  outline: 2px solid var(--cor-pri);
-  outline-offset: 2px;
+.conn__btn--solid:hover {
+  background: var(--cor-azul-hover);
 }
 
-@media (max-width: 900px) {
-  .conn-list { grid-template-columns: 1fr; }
+.conn--off .inst-logo {
+  opacity: 0.55;
+}
+
+.banco-opcoes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--esp-8);
+}
+
+.banco-opcao {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-12);
+  padding: var(--esp-12);
+  text-align: left;
+  background: var(--cor-sf-alt);
+  border: 2px solid var(--cor-ln);
+  border-radius: var(--raio-12);
+  color: var(--cor-tx);
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.banco-opcao:hover {
+  border-color: var(--cor-pri);
+}
+
+.banco-opcao.is-selected {
+  border-color: var(--cor-pri);
+  background: var(--cor-pri2);
+}
+
+.banco-opcao__nome {
+  font: var(--font-14-regular);
+  font-weight: 700;
+  color: var(--cor-tx);
+}
+
+.modal-campo {
+  display: grid;
+  gap: 6px;
+}
+
+.modal-campo label {
+  font: var(--font-12-semibold);
+  color: var(--cor-tx);
+}
+
+.modal-campo select {
+  width: 100%;
+  height: 44px;
+  padding: 0 var(--esp-12);
+  font: var(--font-14-regular);
+  color: var(--cor-tx);
+  background: var(--cor-sf);
+  border: 1px solid var(--cor-input-ln);
+  border-radius: var(--raio-10);
+}
+
+@media (max-width: 720px) {
+  .inst-resumo,
+  .banco-opcoes {
+    grid-template-columns: 1fr;
+  }
+
+  .conn {
+    padding: var(--esp-16);
+  }
+
+  .conn__actions,
+  .conn__btn,
+  .inst-toolbar .btn-primary {
+    width: 100%;
+  }
 }

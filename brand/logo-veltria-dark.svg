@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 40" fill="none" role="img" aria-label="Veltria">
+  <rect x="2" y="4" width="32" height="32" rx="9" fill="#1769AA"/>
+  <path d="M10.5 13L18 27.5L25.5 13" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M14.5 13L18 20L21.5 13" stroke="#BAE6FD" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="10.5" cy="13" r="2" fill="#FFFFFF"/>
+  <circle cx="25.5" cy="13" r="2" fill="#FFFFFF"/>
+  <circle cx="18" cy="27.5" r="2" fill="#4FB3B3"/>
+  <text x="44" y="27" font-family="Inter, system-ui, sans-serif" font-size="21" font-weight="800" letter-spacing="0.06em" fill="#F1F5F9">VELTRIA</text>
+</svg>

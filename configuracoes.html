@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Perfil e configurações · Veltria</title>
+  <link rel="icon" type="image/svg+xml" href="brand/icon-veltria.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/modal.css">
+  <link rel="stylesheet" href="css/configuracoes.css">
+  <script src="js/tema.js"></script>
+</head>
+<body>
+
+  <div class="app">
+    <div class="overlay" id="overlay" hidden></div>
+
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar__header">
+        <a href="inicio.html" class="sidebar__brand" aria-label="Veltria">
+          <img src="brand/logo-veltria.svg" alt="Veltria" class="brand-logo--light">
+          <img src="brand/logo-veltria-dark.svg" alt="Veltria" class="brand-logo--dark">
+        </a>
+        <button type="button" class="sidebar__close" id="btn-fechar-menu" aria-label="Fechar menu">×</button>
+      </div>
+
+      <nav class="menu" aria-label="Navegação principal">
+        <ul class="menu__list">
+          <li>
+            <a href="inicio.html" class="menu__link">
+              <svg class="menu__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+              <span>Início</span>
+            </a>
+          </li>
+          <li>
+            <a href="instituicoes.html" class="menu__link">
+              <svg class="menu__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 22h18"/><path d="M6 18v-7"/><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M12 2 2 7h20L12 2Z"/></svg>
+              <span>Instituições</span>
+            </a>
+          </li>
+          <li>
+            <a href="extrato.html" class="menu__link">
+              <svg class="menu__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/></svg>
+              <span>Extrato</span>
+            </a>
+          </li>
+          <li>
+            <a href="fluxo.html" class="menu__link">
+              <svg class="menu__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+              <span>Fluxo de caixa</span>
+            </a>
+          </li>
+          <li>
+            <a href="configuracoes.html" class="menu__link is-active" aria-current="page">
+              <svg class="menu__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+              <span>Configurações</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar__footer">
+        <a href="configuracoes.html" class="sidebar__user">
+          <span class="profile__avatar js-user-avatar" aria-hidden="true">AS</span>
+          <span class="profile__info">
+            <span class="profile__name js-user-name">Ana Souza</span>
+            <span class="profile__email js-user-email">ana@email.com</span>
+          </span>
+        </a>
+      </div>
+    </aside>
+
+    <div class="content">
+      <header class="topbar">
+        <div class="topbar__left">
+          <button
+            type="button"
+            class="hamburger"
+            id="btn-menu"
+            aria-label="Abrir menu"
+            aria-controls="sidebar"
+            aria-expanded="false">
+            <span class="hamburger__bar"></span>
+            <span class="hamburger__bar"></span>
+            <span class="hamburger__bar"></span>
+          </button>
+          <div class="topbar__titles">
+            <h1 class="topbar__title">Perfil e configurações</h1>
+            <p class="topbar__desc">Gerencie seus dados pessoais, preferências, segurança e consentimentos</p>
+          </div>
+        </div>
+
+        <div class="topbar__right">
+          <button type="button" class="tema-btn js-tema" aria-pressed="false">Modo escuro</button>
+          <div class="profile-wrap">
+            <button type="button" class="profile" id="btn-perfil" aria-haspopup="menu" aria-expanded="false" aria-controls="menu-perfil">
+              <span class="profile__avatar js-user-avatar" aria-hidden="true">AS</span>
+              <span class="profile__info">
+                <span class="profile__name js-user-name">Ana Souza</span>
+                <span class="profile__email js-user-email">ana@email.com</span>
+              </span>
+            </button>
+            <ul class="profile-menu" id="menu-perfil" role="menu" hidden>
+              <li role="none"><button type="button" role="menuitem" class="profile-menu__item" id="btn-cadastro">Perfil e configurações</button></li>
+              <li role="none"><a href="configuracoes.html#consentimentos" role="menuitem" class="profile-menu__item">Consentimentos ativos</a></li>
+              <li role="none"><button type="button" role="menuitem" class="profile-menu__item profile-menu__item--sair" id="btn-sair">Sair</button></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+
+      <main class="main" id="conteudo">
+        <div class="cfg-grid">
+          <section class="card cfg-card" aria-labelledby="sec-dados">
+            <div class="cfg-card__head">
+              <h2 class="cfg-card__title" id="sec-dados">Dados pessoais</h2>
+              <p class="cfg-card__desc">Informações exibidas no seu perfil da Veltria.</p>
+            </div>
+
+            <div class="cfg-avatar-row">
+              <span class="profile__avatar cfg-avatar js-user-avatar" aria-hidden="true">AS</span>
+              <div class="cfg-actions">
+                <label for="input-avatar" class="btn-secondary">Alterar foto</label>
+                <input type="file" id="input-avatar" accept="image/*" class="sr-only">
+                <button type="button" class="btn-secondary" id="btn-remover-avatar">Usar iniciais</button>
+              </div>
+            </div>
+
+            <form id="form-perfil" novalidate>
+              <div class="cfg-form-row">
+                <div class="cfg-field">
+                  <label for="perfil-nome">Nome completo</label>
+                  <input type="text" id="perfil-nome" required>
+                </div>
+                <div class="cfg-field">
+                  <label for="perfil-email">E-mail</label>
+                  <input type="email" id="perfil-email" required>
+                </div>
+              </div>
+              <button type="submit" class="btn-primary">Salvar dados</button>
+            </form>
+          </section>
+
+          <section class="card cfg-card" aria-labelledby="sec-prefs">
+            <div class="cfg-card__head">
+              <h2 class="cfg-card__title" id="sec-prefs">Preferências</h2>
+              <p class="cfg-card__desc">Personalize aparência, moeda e alertas da plataforma.</p>
+            </div>
+
+            <div class="cfg-form-row">
+              <div class="cfg-field">
+                <label for="pref-tema">Tema da interface</label>
+                <select id="pref-tema">
+                  <option value="light">Claro</option>
+                  <option value="dark">Escuro</option>
+                </select>
+              </div>
+              <div class="cfg-field">
+                <label for="pref-moeda">Moeda de exibição</label>
+                <select id="pref-moeda">
+                  <option value="BRL">Real brasileiro (R$)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="cfg-toggles">
+              <label class="cfg-toggle">
+                <div>
+                  <strong>Alertas de vencimento de consentimento</strong>
+                  <span>Aviso antes de uma permissão Open Finance expirar.</span>
+                </div>
+                <input type="checkbox" id="pref-notif-consent" checked>
+              </label>
+              <label class="cfg-toggle">
+                <div>
+                  <strong>Resumo mensal de fluxo de caixa</strong>
+                  <span>Notificação quando novos dados mensais estiverem consolidados.</span>
+                </div>
+                <input type="checkbox" id="pref-notif-venc" checked>
+              </label>
+            </div>
+
+            <button type="button" class="btn-primary" id="btn-salvar-prefs">Salvar preferências</button>
+          </section>
+
+          <section class="card cfg-card" id="consentimentos" aria-labelledby="sec-consent">
+            <div class="cfg-card__head">
+              <h2 class="cfg-card__title" id="sec-consent">Consentimentos ativos</h2>
+              <p class="cfg-card__desc">Controle o compartilhamento de cada instituição. As alterações refletem imediatamente em todas as telas.</p>
+            </div>
+            <ul class="consent-list" id="lista-consentimentos" aria-live="polite"></ul>
+          </section>
+
+          <section class="card cfg-card" aria-labelledby="sec-seguranca">
+            <div class="cfg-card__head">
+              <h2 class="cfg-card__title" id="sec-seguranca">Segurança</h2>
+              <p class="cfg-card__desc">Altere sua senha mantendo os critérios de proteção da conta.</p>
+            </div>
+
+            <form id="form-senha" novalidate>
+              <div class="cfg-form-row">
+                <div class="cfg-field">
+                  <label for="seg-atual">Senha atual</label>
+                  <input type="password" id="seg-atual" placeholder="Digite sua senha atual" autocomplete="current-password">
+                </div>
+                <div class="cfg-field">
+                  <label for="seg-nova">Nova senha</label>
+                  <input type="password" id="seg-nova" placeholder="Crie uma nova senha" autocomplete="new-password">
+                </div>
+              </div>
+
+              <div class="forca-senha" id="seg-forca" data-nivel="0" aria-live="polite">
+                <div class="forca-senha__barras" aria-hidden="true">
+                  <span class="forca-senha__seg"></span>
+                  <span class="forca-senha__seg"></span>
+                  <span class="forca-senha__seg"></span>
+                  <span class="forca-senha__seg"></span>
+                </div>
+                <p class="forca-senha__texto" id="seg-forca-texto">Força: Digite uma senha</p>
+              </div>
+
+              <p class="aviso-erro" id="seg-erro" role="alert" hidden style="margin-bottom: 12px;"></p>
+              <button type="submit" class="btn-primary" id="btn-alterar-senha">Atualizar senha</button>
+            </form>
+          </section>
+
+          <section class="card cfg-card cfg-danger-zone" aria-labelledby="sec-conta">
+            <div class="cfg-card__head">
+              <h2 class="cfg-card__title" id="sec-conta">Encerrar sessão ou excluir conta</h2>
+              <p class="cfg-card__desc">Ao excluir sua conta, suas preferências locais e consentimentos salvos neste navegador são removidos.</p>
+            </div>
+            <div class="cfg-actions">
+              <button type="button" class="btn-secondary" id="cfg-sair">Sair da conta</button>
+              <button type="button" class="btn-danger" id="cfg-excluir">Excluir conta</button>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <footer class="app-footer">
+        <span>Veltria · Inteligência que conecta seu dinheiro.</span>
+        <div class="app-footer__links">
+          <a href="inicio.html">Voltar ao início</a>
+          <a href="instituicoes.html">Instituições</a>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="modal-excluir-conta">
+    <div class="modal__box modal__box--alerta" role="alertdialog" aria-modal="true" aria-labelledby="exc-titulo" aria-describedby="exc-texto">
+      <div class="modal__top">
+        <h2 class="modal__title" id="exc-titulo">Excluir conta da Veltria?</h2>
+        <button type="button" class="modal__close" id="exc-x" aria-label="Fechar modal">×</button>
+      </div>
+      <p class="modal__text" id="exc-texto">
+        Esta ação revoga todas as conexões salvas neste navegador e limpa seu perfil local. Você voltará para a tela de login.
+      </p>
+      <div class="modal__actions">
+        <button type="button" class="modal__btn modal__btn--outline" id="exc-cancelar">Cancelar</button>
+        <button type="button" class="modal__btn modal__btn--danger" id="exc-confirmar">Confirmar exclusão</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/dados.js"></script>
+  <script src="js/estado.js"></script>
+  <script src="js/feedback.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/configuracoes.js"></script>
+</body>
+</html>
