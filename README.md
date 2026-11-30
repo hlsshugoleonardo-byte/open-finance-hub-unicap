@@ -27,10 +27,8 @@ Ecossistema de inteligência financeira baseado em Open Finance (projeto acadêm
 - **Indicadores econômicos e Pix:** consultados em tempo real nas APIs públicas de Dados Abertos do Banco Central do Brasil (`api.bcb.gov.br` e `olinda.bcb.gov.br`).
 - **Marcas de terceiros:** Nubank, Inter e Itaú pertencem aos respectivos titulares.
 
-## Como executar localmente
+## Acesse o projeto
 
-```bash
-python3 -m http.server 8000
-```
+A aplicação está disponível online:
 
-Acesse `http://localhost:8000` no navegador.
+[**Open Finance Hub – Acessar aplicação**](https://open-finance-hub-unicap.onrender.com/)
